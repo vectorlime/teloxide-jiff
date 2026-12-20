@@ -2579,6 +2579,375 @@
       "documentation_link": "https://core.telegram.org/bots/api#sendvideonote"
     },
     {
+      "name": "sendWidget",
+      "description": "Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.",
+      "arguments": [
+        {
+          "name": "chat_id",
+          "description": "Unique identifier for the target chat or username of the target supergroup in the format @username",
+          "required": true,
+          "type_info": {
+            "type": "any_of",
+            "any_of": [
+              {
+                "type": "integer",
+                "enumeration": []
+              },
+              {
+                "type": "string",
+                "enumeration": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "message_thread_id",
+          "description": "Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "html",
+          "description": "HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "width",
+          "description": "Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "height",
+          "description": "Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "public_data",
+          "description": "Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "chat_data",
+          "description": "Data of the widget, which is specific to the message, 0-1024 bytes",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "caption",
+          "description": "Widget caption, 0-1024 characters after entities parsing",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "parse_mode",
+          "description": "Mode for parsing entities in the widget caption. See formatting options for more details.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "caption_entities",
+          "description": "A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode",
+          "required": false,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "MessageEntity"
+            }
+          }
+        },
+        {
+          "name": "show_caption_above_media",
+          "description": "Pass True if the caption must be shown above the widget",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "allow_queries",
+          "description": "Pass True to allow the widget to send queries to the bot",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "is_shared",
+          "description": "Pass True to create a shared widget, which can be sent again using the method sendSharedWidget",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "disable_notification",
+          "description": "Sends the message silently. Users will receive a notification with no sound.",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "protect_content",
+          "description": "Protects the contents of the sent message from forwarding and saving",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "allow_paid_broadcast",
+          "description": "Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "message_effect_id",
+          "description": "Unique identifier of the message effect to be added to the message; for private chats only",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "reply_parameters",
+          "description": "Description of the message to reply to",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "ReplyParameters"
+          }
+        },
+        {
+          "name": "reply_markup",
+          "description": "Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.",
+          "required": false,
+          "type_info": {
+            "type": "any_of",
+            "any_of": [
+              {
+                "type": "reference",
+                "reference": "InlineKeyboardMarkup"
+              },
+              {
+                "type": "reference",
+                "reference": "ReplyKeyboardMarkup"
+              },
+              {
+                "type": "reference",
+                "reference": "ReplyKeyboardRemove"
+              },
+              {
+                "type": "reference",
+                "reference": "ForceReply"
+              }
+            ]
+          }
+        }
+      ],
+      "maybe_multipart": false,
+      "return_type": {
+        "type": "reference",
+        "reference": "Message"
+      },
+      "documentation_link": "https://core.telegram.org/bots/api#sendwidget"
+    },
+    {
+      "name": "sendSharedWidget",
+      "description": "Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.",
+      "arguments": [
+        {
+          "name": "chat_id",
+          "description": "Unique identifier for the target chat or username of the target supergroup in the format @username",
+          "required": true,
+          "type_info": {
+            "type": "any_of",
+            "any_of": [
+              {
+                "type": "integer",
+                "enumeration": []
+              },
+              {
+                "type": "string",
+                "enumeration": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "message_thread_id",
+          "description": "Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "widget_id",
+          "description": "Unique identifier of the shared widget",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "chat_data",
+          "description": "Data of the widget, which is specific to the message, 0-1024 bytes",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "caption",
+          "description": "Widget caption, 0-1024 characters after entities parsing",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "parse_mode",
+          "description": "Mode for parsing entities in the widget caption. See formatting options for more details.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "caption_entities",
+          "description": "A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode",
+          "required": false,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "MessageEntity"
+            }
+          }
+        },
+        {
+          "name": "show_caption_above_media",
+          "description": "Pass True if the caption must be shown above the widget",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "disable_notification",
+          "description": "Sends the message silently. Users will receive a notification with no sound.",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "protect_content",
+          "description": "Protects the contents of the sent message from forwarding and saving",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "allow_paid_broadcast",
+          "description": "Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "message_effect_id",
+          "description": "Unique identifier of the message effect to be added to the message; for private chats only",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "reply_parameters",
+          "description": "Description of the message to reply to",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "ReplyParameters"
+          }
+        },
+        {
+          "name": "reply_markup",
+          "description": "Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.",
+          "required": false,
+          "type_info": {
+            "type": "any_of",
+            "any_of": [
+              {
+                "type": "reference",
+                "reference": "InlineKeyboardMarkup"
+              },
+              {
+                "type": "reference",
+                "reference": "ReplyKeyboardMarkup"
+              },
+              {
+                "type": "reference",
+                "reference": "ReplyKeyboardRemove"
+              },
+              {
+                "type": "reference",
+                "reference": "ForceReply"
+              }
+            ]
+          }
+        }
+      ],
+      "maybe_multipart": false,
+      "return_type": {
+        "type": "reference",
+        "reference": "Message"
+      },
+      "documentation_link": "https://core.telegram.org/bots/api#sendsharedwidget"
+    },
+    {
       "name": "sendPaidMedia",
       "description": "Use this method to send paid media. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.",
       "arguments": [
@@ -6367,6 +6736,36 @@
       "documentation_link": "https://core.telegram.org/bots/api#getbusinessconnection"
     },
     {
+      "name": "answerWidgetQuery",
+      "description": "Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned.",
+      "arguments": [
+        {
+          "name": "widget_query_id",
+          "description": "Unique identifier for the query to be answered",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "data",
+          "description": "Data to be returned to the widget, 0-1024 bytes",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "maybe_multipart": false,
+      "return_type": {
+        "type": "bool",
+        "default": true
+      },
+      "documentation_link": "https://core.telegram.org/bots/api#answerwidgetquery"
+    },
+    {
       "name": "setMyCommands",
       "description": "Use this method to change the list of the bot's commands. See [this manual](https://core.telegram.org/web/20250817052931/https://core.telegram.org/bots/features#commands) for more details about bot commands. Returns *True* on success.",
       "arguments": [
@@ -7905,6 +8304,111 @@
         ]
       },
       "documentation_link": "https://core.telegram.org/bots/api#editmessagetext"
+    },
+    {
+      "name": "editMessageWidgetData",
+      "description": "Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, True is returned.",
+      "arguments": [
+        {
+          "name": "chat_id",
+          "description": "Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target supergroup in the format @username.",
+          "required": false,
+          "type_info": {
+            "type": "any_of",
+            "any_of": [
+              {
+                "type": "integer",
+                "enumeration": []
+              },
+              {
+                "type": "string",
+                "enumeration": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "message_id",
+          "description": "Required if inline_message_id is not specified. Identifier of the message with the widget.",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "inline_message_id",
+          "description": "Required if chat_id and message_id are not specified. Identifier of the inline message.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "public_data",
+          "description": "New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn't changed.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "chat_data",
+          "description": "New data of the widget, which is specific to the message, 0-1024 bytes; pass an empty string to remove the data. If omitted, then the data isn't changed.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "maybe_multipart": false,
+      "return_type": {
+        "type": "bool",
+        "default": true
+      },
+      "documentation_link": "https://core.telegram.org/bots/api#editmessagewidgetdata"
+    },
+    {
+      "name": "editSharedWidgetData",
+      "description": "Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.",
+      "arguments": [
+        {
+          "name": "widget_id",
+          "description": "Unique identifier of the shared widget",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "public_data",
+          "description": "New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "cache_time",
+          "description": "The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default.",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        }
+      ],
+      "maybe_multipart": false,
+      "return_type": {
+        "type": "bool",
+        "default": true
+      },
+      "documentation_link": "https://core.telegram.org/bots/api#editsharedwidgetdata"
     },
     {
       "name": "editMessageCaption",
@@ -10733,6 +11237,24 @@
             "type": "reference",
             "reference": "MessageGenerationStopped"
           }
+        },
+        {
+          "name": "widget_query",
+          "description": "*Optional*. New incoming query from a widget in a message sent by the bot or via the bot",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "WidgetQuery"
+          }
+        },
+        {
+          "name": "shared_widget_query",
+          "description": "*Optional*. New incoming query from a forwarded message with a shared widget",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "SharedWidgetQuery"
+          }
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#update"
@@ -11938,6 +12460,15 @@
           }
         },
         {
+          "name": "widget",
+          "description": "*Optional*. Message is an HTML widget, information about the widget",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "Widget"
+          }
+        },
+        {
           "name": "checklist",
           "description": "*Optional*. Message is a checklist",
           "required": false,
@@ -12806,6 +13337,15 @@
           "type_info": {
             "type": "bool",
             "default": true
+          }
+        },
+        {
+          "name": "widget",
+          "description": "*Optional*. Message is an HTML widget, information about the widget",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "Widget"
           }
         },
         {
@@ -30141,6 +30681,379 @@
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#inputrichblockthinking"
+    },
+    {
+      "name": "Widget",
+      "description": "This object describes an HTML widget.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "id",
+          "description": "*Optional*. Unique identifier of the shared widget, which can be used to send the widget again using the method sendSharedWidget; omitted if the widget isn't shared",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "width",
+          "description": "*Optional*. Width of the widget in logical pixels; omitted if the widget must occupy the whole width of the message bubble",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "height",
+          "description": "*Optional*. Height of the widget in logical pixels; omitted if the height of the widget isn't fixed",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "html",
+          "description": "HTML code of the widget",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "public_data",
+          "description": "*Optional*. Public data of the widget, which is available wherever the widget is shown. All messages with a shared widget have the same public data.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "chat_data",
+          "description": "*Optional*. Data of the widget, which is specific to the message",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#widget"
+    },
+    {
+      "name": "WidgetQueryType",
+      "description": "This object describes the type of a query from a widget. Currently, it can be one of\n\n* [WidgetQueryTypeData](https://core.telegram.org/bots/api#widgetquerytypedata)\n* [WidgetQueryTypeSignData](https://core.telegram.org/bots/api#widgetquerytypesigndata)\n* [WidgetQueryTypeSentTransaction](https://core.telegram.org/bots/api#widgetquerytypesenttransaction)",
+      "type": "any_of",
+      "any_of": [
+        {
+          "type": "reference",
+          "reference": "WidgetQueryTypeData"
+        },
+        {
+          "type": "reference",
+          "reference": "WidgetQueryTypeSignData"
+        },
+        {
+          "type": "reference",
+          "reference": "WidgetQueryTypeSentTransaction"
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#widgetquerytype"
+    },
+    {
+      "name": "WidgetQueryTypeData",
+      "description": "The query contains data for the bot.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the query, always “data”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "data",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#widgetquerytypedata"
+    },
+    {
+      "name": "WidgetQueryTypeSignData",
+      "description": "The query contains data signed by a TON wallet of the user who sent the query. The data is signed for the domain bot<bot_id>, where <bot_id> is the identifier of the bot.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the query, always “sign_data”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "sign_data",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "wallet",
+          "description": "The wallet that signed the data",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "WidgetQueryWallet"
+          }
+        },
+        {
+          "name": "sign_data",
+          "description": "JSON-serialized signed data",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#widgetquerytypesigndata"
+    },
+    {
+      "name": "WidgetQueryTypeSentTransaction",
+      "description": "The query notifies the bot about a transaction sent from a TON wallet of the user who sent the query.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the query, always “sent_transaction”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "sent_transaction",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "wallet",
+          "description": "The wallet from which the transaction was sent",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "WidgetQueryWallet"
+          }
+        },
+        {
+          "name": "msg_hash",
+          "description": "Value of msg_hash of the transaction",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#widgetquerytypesenttransaction"
+    },
+    {
+      "name": "WidgetQueryWallet",
+      "description": "This object describes a TON wallet of the user, which is used in a query from a widget.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "address",
+          "description": "Address of the wallet",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "amount",
+          "description": "Balance of the wallet, in the smallest units of the cryptocurrency, as a decimal number",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "public_key",
+          "description": "*Optional*. Hex-encoded public key of the wallet; omitted if unknown",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "state_init",
+          "description": "*Optional*. Base64-encoded serialized StateInit of the wallet contract; omitted if and only if public_key is omitted",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#widgetquerywallet"
+    },
+    {
+      "name": "WidgetQuery",
+      "description": "This object represents an incoming query from a widget in a message sent by the bot or via the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "id",
+          "description": "Unique identifier for this query",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "from",
+          "description": "Sender",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "User"
+          }
+        },
+        {
+          "name": "chat",
+          "description": "*Optional*. Chat with the message containing the widget; omitted if the widget is in an inline message",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "Chat"
+          }
+        },
+        {
+          "name": "message_id",
+          "description": "*Optional*. Identifier of the message containing the widget; omitted if the widget is in an inline message",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "inline_message_id",
+          "description": "*Optional*. Identifier of the inline message containing the widget",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "chat_instance",
+          "description": "Global identifier, uniquely corresponding to the chat to which the message with the widget was sent",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "chat_type",
+          "description": "*Optional*. For widgets in inline messages, type of the chat to which the message was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": [
+              "sender",
+              "private",
+              "group",
+              "supergroup",
+              "channel"
+            ]
+          }
+        },
+        {
+          "name": "type",
+          "description": "Type of the query",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "WidgetQueryType"
+          }
+        },
+        {
+          "name": "data",
+          "description": "Data of the query, 1-64 bytes",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "widget_id",
+          "description": "*Optional*. Unique identifier of the shared widget, which sent the query; omitted if the widget isn't shared",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#widgetquery"
+    },
+    {
+      "name": "SharedWidgetQuery",
+      "description": "This object represents an incoming query from a forwarded message with a shared widget created by the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "id",
+          "description": "Unique identifier for this query",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "from",
+          "description": "Sender",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "User"
+          }
+        },
+        {
+          "name": "type",
+          "description": "Type of the query",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "WidgetQueryType"
+          }
+        },
+        {
+          "name": "data",
+          "description": "Data of the query, 1-64 bytes",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "widget_id",
+          "description": "Unique identifier of the shared widget, which sent the query",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#sharedwidgetquery"
     }
   ]
 }

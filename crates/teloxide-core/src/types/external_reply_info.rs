@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use crate::types::{
     Animation, Audio, Chat, Checklist, Contact, Dice, Document, Game, Giveaway, GiveawayWinners,
     Invoice, LinkPreviewOptions, Location, MessageId, MessageOrigin, PaidMediaInfo, PhotoSize,
-    Poll, Sticker, Story, Venue, Video, VideoNote, Voice,
+    Poll, Sticker, Story, Venue, Video, VideoNote, Voice, Widget,
 };
 
 /// This object contains information about a message that is being replied to,
@@ -56,6 +56,7 @@ pub enum ExternalReplyInfoKind {
     Photo(Vec<PhotoSize>),
     Poll(Poll),
     Checklist(Checklist),
+    Widget(Widget),
     Sticker(Sticker),
     Story(Story),
     Giveaway(Giveaway),

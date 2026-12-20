@@ -6,7 +6,8 @@ use crate::types::{
     BusinessConnection, BusinessMessagesDeleted, CallbackQuery, Chat, ChatBoostRemoved,
     ChatBoostUpdated, ChatJoinRequest, ChatMemberUpdated, ChosenInlineResult, InlineQuery, Message,
     MessageGenerationStopped, MessageReactionCountUpdated, MessageReactionUpdated,
-    PaidMediaPurchased, Poll, PollAnswer, PreCheckoutQuery, ShippingQuery, User,
+    PaidMediaPurchased, Poll, PollAnswer, PreCheckoutQuery, SharedWidgetQuery, ShippingQuery, User,
+    WidgetQuery,
 };
 
 /// This [object] represents an incoming update.
@@ -156,6 +157,13 @@ pub enum UpdateKind {
     /// A user asked the bot to stop the generation of a message.
     StoppedMessageGeneration(MessageGenerationStopped),
 
+    /// New incoming query from a widget in a message sent by the bot or via
+    /// the bot.
+    WidgetQuery(WidgetQuery),
+
+    /// New incoming query from a forwarded message with a shared widget.
+    SharedWidgetQuery(SharedWidgetQuery),
+
     /// An error that happened during deserialization.
     ///
     /// This allows `teloxide` to continue working even if telegram adds a new
@@ -193,6 +201,8 @@ impl Update {
             ShippingQuery(query) => &query.from,
             PreCheckoutQuery(query) => &query.from,
             PurchasedPaidMedia(media) => &media.from,
+            WidgetQuery(query) => &query.from,
+            SharedWidgetQuery(query) => &query.from,
             PollAnswer(answer) => return answer.voter.user(),
 
             MyChatMember(m) | ChatMember(m) => &m.from,
@@ -267,6 +277,8 @@ impl Update {
             UpdateKind::ShippingQuery(query) => i1(once(&query.from)),
             UpdateKind::PreCheckoutQuery(query) => i1(once(&query.from)),
             UpdateKind::PurchasedPaidMedia(media) => i1(once(&media.from)),
+            UpdateKind::WidgetQuery(query) => i1(once(&query.from)),
+            UpdateKind::SharedWidgetQuery(query) => i1(once(&query.from)),
             UpdateKind::Poll(poll) => i3(poll.mentioned_users()),
 
             UpdateKind::PollAnswer(answer) => {
@@ -324,6 +336,7 @@ impl Update {
             RemovedChatBoost(b) => &b.chat,
             DeletedBusinessMessages(m) => &m.chat,
             StoppedMessageGeneration(s) => &s.chat,
+            WidgetQuery(q) => q.chat.as_ref()?,
 
             InlineQuery(_)
             | BusinessConnection(_)
@@ -333,6 +346,7 @@ impl Update {
             | PurchasedPaidMedia(_)
             | Poll(_)
             | PollAnswer(_)
+            | SharedWidgetQuery(_)
             | Error(_) => return None,
         };
 
@@ -463,6 +477,13 @@ impl<'de> Deserialize<'de> for UpdateKind {
                             .next_value::<MessageGenerationStopped>()
                             .ok()
                             .map(UpdateKind::StoppedMessageGeneration),
+                        "widget_query" => {
+                            map.next_value::<WidgetQuery>().ok().map(UpdateKind::WidgetQuery)
+                        }
+                        "shared_widget_query" => map
+                            .next_value::<SharedWidgetQuery>()
+                            .ok()
+                            .map(UpdateKind::SharedWidgetQuery),
                         _ => Some(empty_error()),
                     })
                     .unwrap_or_else(empty_error);
@@ -539,6 +560,10 @@ impl Serialize for UpdateKind {
             }
             UpdateKind::StoppedMessageGeneration(v) => {
                 s.serialize_newtype_variant(name, 23, "stopped_message_generation", v)
+            }
+            UpdateKind::WidgetQuery(v) => s.serialize_newtype_variant(name, 24, "widget_query", v),
+            UpdateKind::SharedWidgetQuery(v) => {
+                s.serialize_newtype_variant(name, 25, "shared_widget_query", v)
             }
             UpdateKind::Error(v) => v.serialize(s),
         }

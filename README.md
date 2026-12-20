@@ -17,7 +17,9 @@
 >   `can_stop`/`keep_on_stop` and the `MessageGenerationStopped` update (Bot API 9.5–10.3); the
 >   Rich Messages: the `RichText*`, `RichBlock*` and `InputRichBlock*` types,
 >   `Message::rich_message`, `sendRichMessage`, `sendRichMessageDraft` and editing a message
->   into a rich one with `editMessageText` (Bot API 10.1–10.5).
+>   into a rich one with `editMessageText` (Bot API 10.1–10.5); HTML widgets: `Widget`,
+>   `sendWidget`, `sendSharedWidget`, widget queries and their answers, editing widget data
+>   (Bot API 10.4).
 >
 > Forked from upstream commit
 > [`85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`](https://github.com/teloxide/teloxide/commit/85a3a62bcd5c893d20ded768f6a0e0205e16f6d9)

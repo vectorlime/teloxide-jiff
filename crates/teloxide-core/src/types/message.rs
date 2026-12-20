@@ -18,7 +18,7 @@ use crate::types::{
     SuggestedPostApprovalFailed, SuggestedPostApproved, SuggestedPostDeclined, SuggestedPostInfo,
     SuggestedPostPaid, SuggestedPostRefunded, TextQuote, ThreadId, True, UniqueGiftInfo, User,
     UsersShared, Venue, Video, VideoChatEnded, VideoChatParticipantsInvited, VideoChatScheduled,
-    VideoChatStarted, VideoNote, Voice, WebAppData, WriteAccessAllowed,
+    VideoChatStarted, VideoNote, Voice, WebAppData, Widget, WriteAccessAllowed,
 };
 
 /// This object represents a message.
@@ -451,6 +451,7 @@ pub enum MediaKind {
     Poll(MediaPoll),
     Checklist(MediaChecklist),
     RichMessage(MediaRichMessage),
+    Widget(MediaWidget),
     Sticker(MediaSticker),
     Story(MediaStory),
     Text(MediaText),
@@ -629,6 +630,26 @@ pub struct MediaChecklist {
 pub struct MediaRichMessage {
     /// Message is a rich formatted message.
     pub rich_message: RichMessage,
+}
+
+#[serde_with::skip_serializing_none]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(test, derive(schemars::JsonSchema))]
+pub struct MediaWidget {
+    /// Message is an HTML widget, information about the widget.
+    pub widget: Widget,
+
+    /// Caption for the widget, 0-1024 characters.
+    pub caption: Option<String>,
+
+    /// For messages with a caption, special entities like usernames, URLs,
+    /// bot commands, etc. that appear in the caption.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub caption_entities: Vec<MessageEntity>,
+
+    /// `true`, if the caption must be shown above the widget.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub show_caption_above_media: bool,
 }
 
 #[serde_with::skip_serializing_none]
@@ -1000,8 +1021,8 @@ mod getters {
         MaybeInaccessibleMessage, MediaAnimation, MediaAudio, MediaChecklist, MediaContact,
         MediaDocument, MediaGame, MediaKind, MediaLocation, MediaPaid, MediaPhoto, MediaPoll,
         MediaRichMessage, MediaSticker, MediaStory, MediaText, MediaVenue, MediaVideo,
-        MediaVideoNote, MediaVoice, Message, MessageChannelChatCreated, MessageChatShared,
-        MessageChecklistTasksAdded, MessageChecklistTasksDone, MessageCommon,
+        MediaVideoNote, MediaVoice, MediaWidget, Message, MessageChannelChatCreated,
+        MessageChatShared, MessageChecklistTasksAdded, MessageChecklistTasksDone, MessageCommon,
         MessageConnectedWebsite, MessageDeleteChatPhoto, MessageDice,
         MessageDirectMessagePriceChanged, MessageEntity, MessageGroupChatCreated, MessageId,
         MessageInvoice, MessageLeftChatMember, MessageNewChatMembers, MessageNewChatPhoto,
@@ -1260,6 +1281,10 @@ mod getters {
                 | Common(MessageCommon {
                     media_kind: MediaKind::Voice(MediaVoice { caption_entities, .. }),
                     ..
+                })
+                | Common(MessageCommon {
+                    media_kind: MediaKind::Widget(MediaWidget { caption_entities, .. }),
+                    ..
                 }) => Some(caption_entities),
                 _ => None,
             }
@@ -1276,7 +1301,8 @@ mod getters {
                 .map(|m| match m.media_kind {
                     MediaKind::Animation(MediaAnimation { show_caption_above_media, .. })
                     | MediaKind::Photo(MediaPhoto { show_caption_above_media, .. })
-                    | MediaKind::Video(MediaVideo { show_caption_above_media, .. }) => {
+                    | MediaKind::Video(MediaVideo { show_caption_above_media, .. })
+                    | MediaKind::Widget(MediaWidget { show_caption_above_media, .. }) => {
                         show_caption_above_media
                     }
                     MediaKind::Audio(_)
@@ -1322,6 +1348,7 @@ mod getters {
                     | MediaKind::Poll(_)
                     | MediaKind::Checklist(_)
                     | MediaKind::RichMessage(_)
+                    | MediaKind::Widget(_)
                     | MediaKind::Sticker(_)
                     | MediaKind::Story(_)
                     | MediaKind::Text(_)
@@ -1463,7 +1490,8 @@ mod getters {
                         | MediaKind::Document(MediaDocument { caption, .. })
                         | MediaKind::Photo(MediaPhoto { caption, .. })
                         | MediaKind::Video(MediaVideo { caption, .. })
-                        | MediaKind::Voice(MediaVoice { caption, .. }),
+                        | MediaKind::Voice(MediaVoice { caption, .. })
+                        | MediaKind::Widget(MediaWidget { caption, .. }),
                     ..
                 }) => caption.as_ref().map(Deref::deref),
                 _ => None,
@@ -1532,6 +1560,17 @@ mod getters {
                     media_kind: MediaKind::RichMessage(MediaRichMessage { rich_message, .. }),
                     ..
                 }) => Some(rich_message),
+                _ => None,
+            }
+        }
+
+        #[must_use]
+        pub fn widget(&self) -> Option<&types::Widget> {
+            match &self.kind {
+                Common(MessageCommon {
+                    media_kind: MediaKind::Widget(MediaWidget { widget, .. }),
+                    ..
+                }) => Some(widget),
                 _ => None,
             }
         }

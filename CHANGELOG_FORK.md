@@ -34,6 +34,11 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 
 ### Added
 
+- Bot API 10.4, widgets:
+  - `Widget`, `WidgetQuery`, `SharedWidgetQuery`, `WidgetQueryId`, `WidgetQueryType` with `WidgetQueryTypeData`, `WidgetQueryTypeSignData`, `WidgetQueryTypeSentTransaction`, and `WidgetQueryWallet`
+  - methods `send_widget`, `send_shared_widget`, `answer_widget_query`, `edit_message_widget_data`, `edit_message_widget_data_inline`, `edit_shared_widget_data`
+  - `MediaKind::Widget(MediaWidget)`, `ExternalReplyInfoKind::Widget`, the `Message::widget` getter and the `Message::filter_widget` filter [**BC**]
+  - `UpdateKind::WidgetQuery`, `UpdateKind::SharedWidgetQuery`, the matching `AllowedUpdate` variants and the `Update::filter_widget_query` and `Update::filter_shared_widget_query` filters [**BC**]
 - Bot API 10.1–10.5, Rich Messages, part 3 — sending:
   - `InputRichMessage` (from blocks, HTML or Markdown), `InputRichMessageMedia`, `InputRichMedia`, the `InputRichBlock` enum, the 24 `InputRichBlock*` structs and `InputRichBlockListItem`
   - `InputMediaVoiceNote`

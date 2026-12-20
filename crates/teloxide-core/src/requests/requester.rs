@@ -303,6 +303,22 @@ pub trait Requester {
     where
         C: Into<Recipient>;
 
+    type SendWidget: Request<Payload = SendWidget, Err = Self::Err>;
+
+    /// For Telegram documentation see [`SendWidget`].
+    fn send_widget<C, H>(&self, chat_id: C, html: H) -> Self::SendWidget
+    where
+        C: Into<Recipient>,
+        H: Into<String>;
+
+    type SendSharedWidget: Request<Payload = SendSharedWidget, Err = Self::Err>;
+
+    /// For Telegram documentation see [`SendSharedWidget`].
+    fn send_shared_widget<C, W>(&self, chat_id: C, widget_id: W) -> Self::SendSharedWidget
+    where
+        C: Into<Recipient>,
+        W: Into<String>;
+
     type SendPaidMedia: Request<Payload = SendPaidMedia, Err = Self::Err>;
 
     /// For Telegram documentation see [`SendPaidMedia`].
@@ -913,6 +929,11 @@ pub trait Requester {
     where
         C: Into<Recipient>;
 
+    type AnswerWidgetQuery: Request<Payload = AnswerWidgetQuery, Err = Self::Err>;
+
+    /// For Telegram documentation see [`AnswerWidgetQuery`].
+    fn answer_widget_query(&self, widget_query_id: WidgetQueryId) -> Self::AnswerWidgetQuery;
+
     type SetMyCommands: Request<Payload = SetMyCommands, Err = Self::Err>;
 
     /// For Telegram documentation see [`SetMyCommands`].
@@ -1049,6 +1070,42 @@ pub trait Requester {
     where
         I: Into<String>,
         T: Into<TextOrRichMessage>;
+
+    type EditMessageWidgetData: Request<Payload = EditMessageWidgetData, Err = Self::Err>;
+
+    /// For Telegram documentation see [`EditMessageWidgetData`].
+    fn edit_message_widget_data<C>(
+        &self,
+        chat_id: C,
+        message_id: MessageId,
+    ) -> Self::EditMessageWidgetData
+    where
+        C: Into<Recipient>;
+
+    type EditMessageWidgetDataInline: Request<
+        Payload = EditMessageWidgetDataInline,
+        Err = Self::Err,
+    >;
+
+    /// For Telegram documentation see [`EditMessageWidgetDataInline`].
+    fn edit_message_widget_data_inline<I>(
+        &self,
+        inline_message_id: I,
+    ) -> Self::EditMessageWidgetDataInline
+    where
+        I: Into<String>;
+
+    type EditSharedWidgetData: Request<Payload = EditSharedWidgetData, Err = Self::Err>;
+
+    /// For Telegram documentation see [`EditSharedWidgetData`].
+    fn edit_shared_widget_data<W, P>(
+        &self,
+        widget_id: W,
+        public_data: P,
+    ) -> Self::EditSharedWidgetData
+    where
+        W: Into<String>,
+        P: Into<String>;
 
     type EditMessageCaption: Request<Payload = EditMessageCaption, Err = Self::Err>;
 
@@ -1712,6 +1769,8 @@ macro_rules! forward_all {
             send_animation,
             send_voice,
             send_video_note,
+            send_widget,
+            send_shared_widget,
             send_paid_media,
             send_media_group,
             send_location,
@@ -1776,6 +1835,7 @@ macro_rules! forward_all {
             unhide_general_forum_topic,
             unpin_all_general_forum_topic_messages,
             answer_callback_query,
+            answer_widget_query,
             get_user_chat_boosts,
             set_my_commands,
             get_business_connection,
@@ -1796,6 +1856,9 @@ macro_rules! forward_all {
             save_prepared_inline_message,
             edit_message_text,
             edit_message_text_inline,
+            edit_message_widget_data,
+            edit_message_widget_data_inline,
+            edit_shared_widget_data,
             edit_message_caption,
             edit_message_caption_inline,
             edit_message_media,

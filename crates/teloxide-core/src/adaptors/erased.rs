@@ -208,6 +208,8 @@ where
         send_animation,
         send_voice,
         send_video_note,
+        send_widget,
+        send_shared_widget,
         send_paid_media,
         send_media_group,
         send_location,
@@ -272,6 +274,7 @@ where
         unhide_general_forum_topic,
         unpin_all_general_forum_topic_messages,
         answer_callback_query,
+        answer_widget_query,
         get_user_chat_boosts,
         set_my_commands,
         get_business_connection,
@@ -292,6 +295,9 @@ where
         save_prepared_inline_message,
         edit_message_text,
         edit_message_text_inline,
+        edit_message_widget_data,
+        edit_message_widget_data_inline,
+        edit_shared_widget_data,
         edit_message_caption,
         edit_message_caption_inline,
         edit_message_media,
@@ -470,6 +476,18 @@ trait ErasableRequester<'a> {
         chat_id: Recipient,
         video_note: InputFile,
     ) -> ErasedRequest<'a, SendVideoNote, Self::Err>;
+
+    fn send_widget(
+        &self,
+        chat_id: Recipient,
+        html: String,
+    ) -> ErasedRequest<'a, SendWidget, Self::Err>;
+
+    fn send_shared_widget(
+        &self,
+        chat_id: Recipient,
+        widget_id: String,
+    ) -> ErasedRequest<'a, SendSharedWidget, Self::Err>;
 
     fn send_paid_media(
         &self,
@@ -848,6 +866,11 @@ trait ErasableRequester<'a> {
         user_id: UserId,
     ) -> ErasedRequest<'a, GetUserChatBoosts, Self::Err>;
 
+    fn answer_widget_query(
+        &self,
+        widget_query_id: WidgetQueryId,
+    ) -> ErasedRequest<'a, AnswerWidgetQuery, Self::Err>;
+
     fn set_my_commands(
         &self,
         commands: Vec<BotCommand>,
@@ -916,6 +939,23 @@ trait ErasableRequester<'a> {
         inline_message_id: String,
         text: TextOrRichMessage,
     ) -> ErasedRequest<'a, EditMessageTextInline, Self::Err>;
+
+    fn edit_message_widget_data(
+        &self,
+        chat_id: Recipient,
+        message_id: MessageId,
+    ) -> ErasedRequest<'a, EditMessageWidgetData, Self::Err>;
+
+    fn edit_message_widget_data_inline(
+        &self,
+        inline_message_id: String,
+    ) -> ErasedRequest<'a, EditMessageWidgetDataInline, Self::Err>;
+
+    fn edit_shared_widget_data(
+        &self,
+        widget_id: String,
+        public_data: String,
+    ) -> ErasedRequest<'a, EditSharedWidgetData, Self::Err>;
 
     fn edit_message_caption(
         &self,
@@ -1437,6 +1477,22 @@ where
         video_note: InputFile,
     ) -> ErasedRequest<'a, SendVideoNote, Self::Err> {
         Requester::send_video_note(self, chat_id, video_note).erase()
+    }
+
+    fn send_widget(
+        &self,
+        chat_id: Recipient,
+        html: String,
+    ) -> ErasedRequest<'a, SendWidget, Self::Err> {
+        Requester::send_widget(self, chat_id, html).erase()
+    }
+
+    fn send_shared_widget(
+        &self,
+        chat_id: Recipient,
+        widget_id: String,
+    ) -> ErasedRequest<'a, SendSharedWidget, Self::Err> {
+        Requester::send_shared_widget(self, chat_id, widget_id).erase()
     }
 
     fn send_paid_media(
@@ -1963,6 +2019,13 @@ where
         Requester::get_user_chat_boosts(self, chat_id, user_id).erase()
     }
 
+    fn answer_widget_query(
+        &self,
+        widget_query_id: WidgetQueryId,
+    ) -> ErasedRequest<'a, AnswerWidgetQuery, Self::Err> {
+        Requester::answer_widget_query(self, widget_query_id).erase()
+    }
+
     fn set_my_commands(
         &self,
         commands: Vec<BotCommand>,
@@ -2068,6 +2131,29 @@ where
         text: TextOrRichMessage,
     ) -> ErasedRequest<'a, EditMessageTextInline, Self::Err> {
         Requester::edit_message_text_inline(self, inline_message_id, text).erase()
+    }
+
+    fn edit_message_widget_data(
+        &self,
+        chat_id: Recipient,
+        message_id: MessageId,
+    ) -> ErasedRequest<'a, EditMessageWidgetData, Self::Err> {
+        Requester::edit_message_widget_data(self, chat_id, message_id).erase()
+    }
+
+    fn edit_message_widget_data_inline(
+        &self,
+        inline_message_id: String,
+    ) -> ErasedRequest<'a, EditMessageWidgetDataInline, Self::Err> {
+        Requester::edit_message_widget_data_inline(self, inline_message_id).erase()
+    }
+
+    fn edit_shared_widget_data(
+        &self,
+        widget_id: String,
+        public_data: String,
+    ) -> ErasedRequest<'a, EditSharedWidgetData, Self::Err> {
+        Requester::edit_shared_widget_data(self, widget_id, public_data).erase()
     }
 
     fn edit_message_caption(

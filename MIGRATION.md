@@ -260,6 +260,26 @@ affected.
   be uploaded through `edit_message_text`: use files that are already on
   Telegram servers (`InputFile::file_id`).
 
+**Bot API 10.4: widgets.**
+
+- New methods, no action needed: `send_widget(chat_id, html)`,
+  `send_shared_widget(chat_id, widget_id)`,
+  `answer_widget_query(widget_query_id)`,
+  `edit_message_widget_data(chat_id, message_id)`,
+  `edit_message_widget_data_inline(inline_message_id)` and
+  `edit_shared_widget_data(widget_id, public_data)`. A custom `Requester`
+  implementation must implement them.
+- New enum variants; exhaustive `match`es need new arms:
+  `UpdateKind::WidgetQuery`, `UpdateKind::SharedWidgetQuery`,
+  `AllowedUpdate::WidgetQuery`, `AllowedUpdate::SharedWidgetQuery`,
+  `MediaKind::Widget` and `ExternalReplyInfoKind::Widget`.
+- In a dispatcher use `Update::filter_widget_query()`,
+  `Update::filter_shared_widget_query()` and `Message::filter_widget()`; read a
+  widget of a message with `msg.widget()`.
+- `WidgetQueryTypeData` does not have the `wallet_card` field of the Bot API
+  (the TON wallet card types are not in the fork); the field is ignored when
+  an update is parsed.
+
 ### 1.6 Not published
 
 All three crates have `publish = false`.

@@ -88,6 +88,7 @@ define_message_ext! {
     (filter_poll, Message::poll),
     (filter_checklist, Message::checklist),
     (filter_rich_message, Message::rich_message),
+    (filter_widget, Message::widget),
     (filter_sticker, Message::sticker),
     (filter_story, Message::story),
     (filter_text, Message::text),
@@ -194,4 +195,6 @@ define_update_ext! {
         UpdateKind::StoppedMessageGeneration,
         StoppedMessageGeneration
     ),
+    (filter_widget_query, UpdateKind::WidgetQuery, WidgetQuery),
+    (filter_shared_widget_query, UpdateKind::SharedWidgetQuery, SharedWidgetQuery),
 }

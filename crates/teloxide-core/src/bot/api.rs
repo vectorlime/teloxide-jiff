@@ -10,7 +10,7 @@ use crate::{
         InputChecklist, InputFile, InputMedia, InputPaidMedia, InputPollOption, InputProfilePhoto,
         InputRichMessage, InputSticker, InputStoryContent, LabeledPrice, MessageId, OwnedGiftId,
         PreCheckoutQueryId, Recipient, Seconds, ShippingQueryId, StickerFormat, StoryId,
-        TelegramTransactionId, TextOrRichMessage, ThreadId, UserId,
+        TelegramTransactionId, TextOrRichMessage, ThreadId, UserId, WidgetQueryId,
     },
     Bot,
 };
@@ -171,6 +171,29 @@ impl Requester for Bot {
         C: Into<Recipient>,
     {
         Self::SendVideoNote::new(self.clone(), payloads::SendVideoNote::new(chat_id, video_note))
+    }
+
+    type SendWidget = JsonRequest<payloads::SendWidget>;
+
+    fn send_widget<C, H>(&self, chat_id: C, html: H) -> Self::SendWidget
+    where
+        C: Into<Recipient>,
+        H: Into<String>,
+    {
+        Self::SendWidget::new(self.clone(), payloads::SendWidget::new(chat_id, html))
+    }
+
+    type SendSharedWidget = JsonRequest<payloads::SendSharedWidget>;
+
+    fn send_shared_widget<C, W>(&self, chat_id: C, widget_id: W) -> Self::SendSharedWidget
+    where
+        C: Into<Recipient>,
+        W: Into<String>,
+    {
+        Self::SendSharedWidget::new(
+            self.clone(),
+            payloads::SendSharedWidget::new(chat_id, widget_id),
+        )
     }
 
     type SendPaidMedia = MultipartRequest<payloads::SendPaidMedia>;
@@ -1005,6 +1028,15 @@ impl Requester for Bot {
         )
     }
 
+    type AnswerWidgetQuery = JsonRequest<payloads::AnswerWidgetQuery>;
+
+    fn answer_widget_query(&self, widget_query_id: WidgetQueryId) -> Self::AnswerWidgetQuery {
+        Self::AnswerWidgetQuery::new(
+            self.clone(),
+            payloads::AnswerWidgetQuery::new(widget_query_id),
+        )
+    }
+
     type SetMyCommands = JsonRequest<payloads::SetMyCommands>;
 
     fn set_my_commands<C>(&self, commands: C) -> Self::SetMyCommands
@@ -1180,6 +1212,54 @@ impl Requester for Bot {
         Self::EditMessageTextInline::new(
             self.clone(),
             payloads::EditMessageTextInline::new(inline_message_id, text),
+        )
+    }
+
+    type EditMessageWidgetData = JsonRequest<payloads::EditMessageWidgetData>;
+
+    fn edit_message_widget_data<C>(
+        &self,
+        chat_id: C,
+        message_id: MessageId,
+    ) -> Self::EditMessageWidgetData
+    where
+        C: Into<Recipient>,
+    {
+        Self::EditMessageWidgetData::new(
+            self.clone(),
+            payloads::EditMessageWidgetData::new(chat_id, message_id),
+        )
+    }
+
+    type EditMessageWidgetDataInline = JsonRequest<payloads::EditMessageWidgetDataInline>;
+
+    fn edit_message_widget_data_inline<I>(
+        &self,
+        inline_message_id: I,
+    ) -> Self::EditMessageWidgetDataInline
+    where
+        I: Into<String>,
+    {
+        Self::EditMessageWidgetDataInline::new(
+            self.clone(),
+            payloads::EditMessageWidgetDataInline::new(inline_message_id),
+        )
+    }
+
+    type EditSharedWidgetData = JsonRequest<payloads::EditSharedWidgetData>;
+
+    fn edit_shared_widget_data<W, P>(
+        &self,
+        widget_id: W,
+        public_data: P,
+    ) -> Self::EditSharedWidgetData
+    where
+        W: Into<String>,
+        P: Into<String>,
+    {
+        Self::EditSharedWidgetData::new(
+            self.clone(),
+            payloads::EditSharedWidgetData::new(widget_id, public_data),
         )
     }
 

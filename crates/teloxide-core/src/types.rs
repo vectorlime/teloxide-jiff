@@ -204,6 +204,7 @@ pub use voice::*;
 pub use web_app_data::*;
 pub use web_app_info::*;
 pub use webhook_info::*;
+pub use widget::*;
 pub use write_access_allowed::*;
 
 mod accepted_gift_types;
@@ -381,6 +382,7 @@ mod voice;
 mod web_app_data;
 mod web_app_info;
 mod webhook_info;
+mod widget;
 mod write_access_allowed;
 
 mod chat_boost_added;
