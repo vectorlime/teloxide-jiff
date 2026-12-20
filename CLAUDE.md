@@ -28,8 +28,8 @@ line is a future conflict.
 
 - `chrono`, `chrono-tz`, OpenSSL (`openssl*`, `native-tls`), `bincode` anywhere
   in the dependency tree.
-- Exceptions in `deny.toml` (`ignore`, relaxed bans) without the owner's
-  consent.
+- Exceptions in `deny.toml` (`ignore`, relaxed bans, new licenses) without the
+  owner's consent.
 - Silencing warnings (`#[allow]`, `#[expect]`, `_` prefixes for quiet).
 - Mass reformatting.
 - Stubs: `todo!()`, `unimplemented!()`, fake returns.
@@ -66,8 +66,8 @@ cargo test --workspace --no-default-features --features macros,rustls,ctrlc_hand
 cargo test --workspace --all-features
 cargo tree --workspace --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum -i chrono
 cargo tree --workspace --all-features -i chrono
-cargo deny --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum check advisories bans sources
-cargo deny --all-features check advisories bans sources
+cargo deny --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum check advisories bans licenses sources
+cargo deny --all-features check advisories bans licenses sources
 rustup run nightly-2025-06-12 cargo fmt --all -- --check
 ```
 

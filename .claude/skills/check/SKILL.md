@@ -15,8 +15,8 @@ cargo test --workspace --no-default-features --features macros,rustls,ctrlc_hand
 cargo test --workspace --all-features
 cargo tree --workspace --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum -i chrono
 cargo tree --workspace --all-features -i chrono
-cargo deny --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum check advisories bans sources
-cargo deny --all-features check advisories bans sources
+cargo deny --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum check advisories bans licenses sources
+cargo deny --all-features check advisories bans licenses sources
 rustup run nightly-2025-06-12 cargo fmt --all -- --check
 ```
 
@@ -27,7 +27,11 @@ How to read the results:
 
 - `cargo tree -i chrono` must print `warning: nothing to print.` Any tree means
   `chrono` is back.
-- `cargo deny` must end with `advisories ok, bans ok, sources ok`. If an
+- `cargo deny` must end with `advisories ok, bans ok, licenses ok, sources ok`.
+  Its own notes `no-license-field` (for `vecrem`) and
+  `license-exception-not-encountered` (when `throttle` is off) are expected.
+  A rejected license means a new dependency brought a license that is not in
+  `deny.toml`: do not add it yourself, report it to the owner. If an
   advisory cannot be fixed by updating a dependency, do not add an exception to
   `deny.toml`: report what it is and what it risks to the owner.
 - Warnings that upstream already has are listed in `CLAUDE.md` ("Known upstream

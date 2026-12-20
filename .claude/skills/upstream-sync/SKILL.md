@@ -93,8 +93,8 @@ Format only what you touched: `rustup run nightly-2025-06-12 cargo fmt --all`.
 
 ```sh
 cargo tree --workspace --all-features -i chrono      # nothing to print
-cargo deny --all-features check advisories bans sources
-cargo deny --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum check advisories bans sources
+cargo deny --all-features check advisories bans licenses sources
+cargo deny --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum check advisories bans licenses sources
 ```
 
 If a new upstream optional feature pulls `chrono`, OpenSSL or a crate with a

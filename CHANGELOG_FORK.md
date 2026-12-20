@@ -30,6 +30,7 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 - All examples of `teloxide` and `teloxide-core`, and the storage tests
 - crates.io and docs.rs metadata in the manifests and the matching README badges
 - Dev-dependency `pretty_env_logger` (pulled the unmaintained `humantime`)
+- Upstream's logo and links to upstream's support chat, issues and discussions from the READMEs
 - Upstream housekeeping files: the `.github/` folder (workflows, issue and PR templates, `dependabot.yml`), `triagebot.toml`, `.devcontainer/`, `.mailmap`, `.cargo/config.toml`, `Justfile`, `RELEASE_PROCEDURE.md`, `CODE_STYLE.md`, `MIGRATION_GUIDE.md`, `DPTREE_GUIDE.md`, `crates/teloxide/README.md`, and `media/` (the multipart tests now read `Cargo.toml` instead of the images)
 
 ### Added
@@ -59,4 +60,4 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 - Bot API 10.3, reply markup:
   - `DisabledButton` struct, `InlineKeyboardButtonKind::Disabled` variant and `InlineKeyboardButton::disabled` constructor [**BC**]
   - `force_reply` field and setter in `InlineKeyboardMarkup` and `KeyboardMarkup` [**BC**]
-- `deny.toml` for `cargo deny` (RustSec advisories and banned crates)
+- `deny.toml` for `cargo deny` (RustSec advisories, banned crates and dependency licenses)

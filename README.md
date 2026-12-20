@@ -37,13 +37,9 @@
 > [CHANGELOG_FORK.md](CHANGELOG_FORK.md) for the fork's own history. The original README follows.
 
 <div align="center">
-  <img src="https://github.com/teloxide/teloxide/blob/master/media/teloxide-logo.png?raw=true" width="250"/>
   <h1><code>teloxide</code></h1>
   <a href="https://core.telegram.org/bots/api">
     <img src="https://img.shields.io/badge/API%20coverage-Up%20to%209.2%20(inclusively)-green.svg">
-  </a>
-  <a href="https://t.me/teloxide">
-    <img src="https://img.shields.io/badge/support-t.me%2Fteloxide-blueviolet">
   </a>
 
   A full-featured framework that empowers you to easily build [Telegram bots](https://telegram.org/blog/bot-revolution) using [Rust](https://www.rust-lang.org/). It handles all the difficult stuff so you can focus only on your business logic.
@@ -196,18 +192,6 @@ The community has made a crate called [`teloxide_tests`](https://github.com/Last
  - [_"Migrating my family finance bot from Python to Rust (teloxide) [part 2]"_](https://web.archive.org/web/20240529200929/https://trkohler.com/posts/migrating-my-family-finance-bot-from-python-to-rust-teloxide-part-2/) by Troy Köhler.
 
 ## FAQ
-
-**Q: Where I can ask questions?**
-
-A:
-
- - [Issues] is a good place for well-formed questions about the library design, enhancements, and bug reports.
- - [GitHub Discussions] is a place where you can ask us for help in a less formal manner.
- - If you need quick help in real-time, you should ask a question in [our official Telegram group].
-
-[Issues]: https://github.com/teloxide/teloxide/issues
-[our official Telegram group]: https://t.me/teloxide
-[GitHub Discussions]: https://github.com/teloxide/teloxide/discussions
 
 **Q: Do you support the Telegram API for clients?**
 
