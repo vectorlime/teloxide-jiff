@@ -63,9 +63,13 @@ fn codegen_payloads() {
                 &*method.names.1,
                 "SendPaidMedia"
                     | "SendMediaGroup"
+                    | "SendRichMessage"
+                    | "SendRichMessageDraft"
                     | "SetBusinessAccountProfilePhoto"
                     | "PostStory"
                     | "EditStory"
+                    | "EditMessageText"
+                    | "EditMessageTextInline"
                     | "EditMessageMedia"
                     | "EditMessageMediaInline"
                     | "CreateNewStickerSet"
@@ -223,7 +227,10 @@ fn params(params: impl Iterator<Item = impl Borrow<Param>>) -> String {
                      \"crate::types::serialize_reply_to_message_id\")]"
                 }
                 Type::RawTy(s)
-                    if s == "MessageId" || s == "TargetMessage" || s == "StickerType" =>
+                    if s == "MessageId"
+                        || s == "TargetMessage"
+                        || s == "StickerType"
+                        || s == "TextOrRichMessage" =>
                 {
                     "\n            #[serde(flatten)]"
                 }

@@ -32,6 +32,16 @@ impl MultipartPayload for payloads::SendMediaGroup {
     }
 }
 
+impl MultipartPayload for payloads::SendRichMessage {
+    fn copy_files(&self, into: &mut dyn FnMut(InputFile)) {
+        self.rich_message.files().into_iter().for_each(|f| f.copy_into(into))
+    }
+
+    fn move_files(&mut self, into: &mut dyn FnMut(InputFile)) {
+        self.rich_message.files_mut().into_iter().for_each(|f| f.move_into(into))
+    }
+}
+
 impl MultipartPayload for payloads::EditMessageMedia {
     fn copy_files(&self, into: &mut dyn FnMut(InputFile)) {
         self.media.files().for_each(|f| f.copy_into(into))

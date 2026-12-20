@@ -465,6 +465,14 @@ macro_rules! requester_forward {
             $body!(send_message this (chat_id: C, text: T))
         }
     };
+    (@method send_rich_message $body:ident $ty:ident) => {
+        type SendRichMessage = $ty![SendRichMessage];
+
+        fn send_rich_message<C>(&self, chat_id: C, rich_message: InputRichMessage) -> Self::SendRichMessage where C: Into<Recipient> {
+            let this = self;
+            $body!(send_rich_message this (chat_id: C, rich_message: InputRichMessage))
+        }
+    };
     (@method forward_message $body:ident $ty:ident) => {
         type ForwardMessage = $ty![ForwardMessage];
 
@@ -677,6 +685,14 @@ macro_rules! requester_forward {
         fn send_message_draft<C>(&self, chat_id: C, draft_id: i64) -> Self::SendMessageDraft where C: Into<ChatId> {
             let this = self;
             $body!(send_message_draft this (chat_id: C, draft_id: i64))
+        }
+    };
+    (@method send_rich_message_draft $body:ident $ty:ident) => {
+        type SendRichMessageDraft = $ty![SendRichMessageDraft];
+
+        fn send_rich_message_draft<C>(&self, chat_id: C, draft_id: i64, rich_message: InputRichMessage) -> Self::SendRichMessageDraft where C: Into<ChatId> {
+            let this = self;
+            $body!(send_rich_message_draft this (chat_id: C, draft_id: i64, rich_message: InputRichMessage))
         }
     };
     (@method send_chat_action $body:ident $ty:ident) => {
@@ -1245,7 +1261,7 @@ macro_rules! requester_forward {
         type EditMessageText = $ty![EditMessageText];
 
         fn edit_message_text<C, T>(&self, chat_id: C, message_id: MessageId, text: T) -> Self::EditMessageText where C: Into<Recipient>,
-        T: Into<String> {
+        T: Into<TextOrRichMessage> {
             let this = self;
             $body!(edit_message_text this (chat_id: C, message_id: MessageId, text: T))
         }
@@ -1254,7 +1270,7 @@ macro_rules! requester_forward {
         type EditMessageTextInline = $ty![EditMessageTextInline];
 
         fn edit_message_text_inline<I, T>(&self, inline_message_id: I, text: T) -> Self::EditMessageTextInline where I: Into<String>,
-        T: Into<String> {
+        T: Into<TextOrRichMessage> {
             let this = self;
             $body!(edit_message_text_inline this (inline_message_id: I, text: T))
         }

@@ -96,6 +96,13 @@ To find every place for a comparable method:
 grep -rn "approve_suggested_post\|ApproveSuggestedPost" crates --include='*.rs' --include='*.ron'
 ```
 
+When the API turns a required parameter into "this one or that one"
+(`text` or `rich_message` in `editMessageText`), do not make the Rust argument
+optional: that breaks every existing call. Keep the argument and give it a
+union type with a blanket `From` for the old type, like `TextOrRichMessage`
+(`types/non_telegram_types/`), flattened in the payload (see the `flatten`
+and `convert_for` lists in `payloads/codegen.rs` and `codegen/convert.rs`).
+
 Methods that edit messages come in pairs (`edit_message_text` and
 `edit_message_text_inline`) with a `sibling` field in `schema.ron`.
 

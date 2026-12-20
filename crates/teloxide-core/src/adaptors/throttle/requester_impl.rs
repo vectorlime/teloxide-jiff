@@ -42,6 +42,7 @@ where
     B::Err: AsResponseParameters,
 
     B::SendMessage: Clone + Send + Sync + 'static,
+    B::SendRichMessage: Clone + Send + Sync + 'static,
     B::ForwardMessage: Clone + Send + Sync + 'static,
     B::ForwardMessages: Clone + Send + Sync + 'static,
     B::CopyMessage: Clone + Send + Sync + 'static,
@@ -69,6 +70,7 @@ where
 
     requester_forward! {
         send_message,
+        send_rich_message,
         forward_message,
         forward_messages,
         copy_message,
@@ -108,6 +110,7 @@ where
         stop_message_live_location_inline,
         edit_message_checklist,
         send_message_draft,
+        send_rich_message_draft,
         send_chat_action,
         set_message_reaction,
         get_user_profile_photos,

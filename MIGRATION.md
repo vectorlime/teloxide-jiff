@@ -237,7 +237,28 @@ affected.
   `match` on `MediaKind` needs a new arm. Read the content with
   `msg.rich_message()`; in a dispatcher use `Message::filter_rich_message()`.
   A rich message has no `text`, so `msg.text()` returns `None` for it.
-- Sending rich messages comes in the next step.
+- New methods `send_rich_message(chat_id, rich_message)` and
+  `send_rich_message_draft(chat_id, draft_id, rich_message)`. Build the
+  content with `InputRichMessage::blocks(..)`, `::html(..)` or
+  `::markdown(..)`. No action needed, except that a custom `Requester`
+  implementation (your own bot adaptor) must implement the two methods.
+- `edit_message_text` and `edit_message_text_inline` take
+  `impl Into<TextOrRichMessage>` instead of `impl Into<String>` as the new
+  content. Everything that converts into a `String` still works unchanged, so
+  calls with a text need no edits; pass an `InputRichMessage` to edit a message
+  into a rich one:
+
+  ```rust,ignore
+  bot.edit_message_text(chat_id, message_id, "plain text").await?;
+  bot.edit_message_text(chat_id, message_id, InputRichMessage::html("<p>rich</p>")).await?;
+  ```
+
+  What does change: the `text` field of the `EditMessageText` and
+  `EditMessageTextInline` payloads is a `TextOrRichMessage` (was `String`),
+  these two payloads no longer implement `PartialEq`, `Eq` and `Hash`, and a
+  custom `Requester` implementation must use the new bound. New files cannot
+  be uploaded through `edit_message_text`: use files that are already on
+  Telegram servers (`InputFile::file_id`).
 
 ### 1.6 Not published
 

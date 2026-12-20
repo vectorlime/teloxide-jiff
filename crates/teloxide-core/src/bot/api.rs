@@ -8,9 +8,9 @@ use crate::{
         AcceptedGiftTypes, BotCommand, BusinessConnectionId, CallbackQueryId, ChatId,
         ChatPermissions, CustomEmojiId, FileId, GiftId, InlineQueryId, InlineQueryResult,
         InputChecklist, InputFile, InputMedia, InputPaidMedia, InputPollOption, InputProfilePhoto,
-        InputSticker, InputStoryContent, LabeledPrice, MessageId, OwnedGiftId, PreCheckoutQueryId,
-        Recipient, Seconds, ShippingQueryId, StickerFormat, StoryId, TelegramTransactionId,
-        ThreadId, UserId,
+        InputRichMessage, InputSticker, InputStoryContent, LabeledPrice, MessageId, OwnedGiftId,
+        PreCheckoutQueryId, Recipient, Seconds, ShippingQueryId, StickerFormat, StoryId,
+        TelegramTransactionId, TextOrRichMessage, ThreadId, UserId,
     },
     Bot,
 };
@@ -56,6 +56,22 @@ impl Requester for Bot {
         T: Into<String>,
     {
         Self::SendMessage::new(self.clone(), payloads::SendMessage::new(chat_id, text))
+    }
+
+    type SendRichMessage = MultipartRequest<payloads::SendRichMessage>;
+
+    fn send_rich_message<C>(
+        &self,
+        chat_id: C,
+        rich_message: InputRichMessage,
+    ) -> Self::SendRichMessage
+    where
+        C: Into<Recipient>,
+    {
+        Self::SendRichMessage::new(
+            self.clone(),
+            payloads::SendRichMessage::new(chat_id, rich_message),
+        )
     }
 
     type ForwardMessage = JsonRequest<payloads::ForwardMessage>;
@@ -362,6 +378,23 @@ impl Requester for Bot {
         Self::SendMessageDraft::new(
             self.clone(),
             payloads::SendMessageDraft::new(chat_id, draft_id),
+        )
+    }
+
+    type SendRichMessageDraft = JsonRequest<payloads::SendRichMessageDraft>;
+
+    fn send_rich_message_draft<C>(
+        &self,
+        chat_id: C,
+        draft_id: i64,
+        rich_message: InputRichMessage,
+    ) -> Self::SendRichMessageDraft
+    where
+        C: Into<ChatId>,
+    {
+        Self::SendRichMessageDraft::new(
+            self.clone(),
+            payloads::SendRichMessageDraft::new(chat_id, draft_id, rich_message),
         )
     }
 
@@ -1125,7 +1158,7 @@ impl Requester for Bot {
     ) -> Self::EditMessageText
     where
         C: Into<Recipient>,
-        T: Into<String>,
+        T: Into<TextOrRichMessage>,
     {
         Self::EditMessageText::new(
             self.clone(),
@@ -1142,7 +1175,7 @@ impl Requester for Bot {
     ) -> Self::EditMessageTextInline
     where
         I: Into<String>,
-        T: Into<String>,
+        T: Into<TextOrRichMessage>,
     {
         Self::EditMessageTextInline::new(
             self.clone(),

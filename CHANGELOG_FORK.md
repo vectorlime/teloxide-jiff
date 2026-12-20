@@ -34,6 +34,11 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 
 ### Added
 
+- Bot API 10.1–10.5, Rich Messages, part 3 — sending:
+  - `InputRichMessage` (from blocks, HTML or Markdown), `InputRichMessageMedia`, `InputRichMedia`, the `InputRichBlock` enum, the 24 `InputRichBlock*` structs and `InputRichBlockListItem`
+  - `InputMediaVoiceNote`
+  - `send_rich_message` (uploads files from nested blocks) and `send_rich_message_draft` methods
+  - `edit_message_text` and `edit_message_text_inline` accept `TextOrRichMessage`: a text as before, or an `InputRichMessage` [**BC**]
 - Bot API 10.1–10.5, Rich Messages, part 2 — received messages:
   - `RichMessage`, the `RichBlock` enum and the 24 `RichBlock*` structs, `RichBlockCaption`, `RichBlockListItem`, `RichBlockTableCell`, `RichBlockAlign`, `RichBlockVerticalAlign`, `RichBlockListItemLabelType`
   - `MediaKind::RichMessage(MediaRichMessage)`, the `Message::rich_message` getter and the `Message::filter_rich_message` filter [**BC**]

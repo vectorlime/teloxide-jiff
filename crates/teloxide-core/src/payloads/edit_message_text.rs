@@ -4,7 +4,7 @@ use serde::Serialize;
 
 use crate::types::{
     BusinessConnectionId, InlineKeyboardMarkup, LinkPreviewOptions, Message, MessageEntity,
-    MessageId, ParseMode, Recipient,
+    MessageId, ParseMode, Recipient, TextOrRichMessage,
 };
 
 impl_payload! {
@@ -13,7 +13,7 @@ impl_payload! {
     /// See also: [`EditMessageTextInline`](crate::payloads::EditMessageTextInline)
     ///
     /// [games]: https://core.telegram.org/bots/api#games
-    #[derive(Debug, PartialEq, Eq, Hash, Clone, Serialize)]
+    #[derive(Debug, Clone, Serialize)]
     pub EditMessageText (EditMessageTextSetters) => Message {
         required {
             /// Unique identifier for the target chat or username of the target channel (in the format `@channelusername`).
@@ -21,8 +21,9 @@ impl_payload! {
             /// Identifier of the message to edit
             #[serde(flatten)]
             pub message_id: MessageId,
-            /// New text of the message, 1-4096 characters after entities parsing
-            pub text: String [into],
+            /// New text of the message, 1-4096 characters after entities parsing, or new rich content of the message
+            #[serde(flatten)]
+            pub text: TextOrRichMessage [into],
         }
         optional {
             /// Unique identifier of the business connection on behalf of which the message to be edited was sent

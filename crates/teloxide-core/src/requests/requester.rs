@@ -189,6 +189,17 @@ pub trait Requester {
         C: Into<Recipient>,
         T: Into<String>;
 
+    type SendRichMessage: Request<Payload = SendRichMessage, Err = Self::Err>;
+
+    /// For Telegram documentation see [`SendRichMessage`].
+    fn send_rich_message<C>(
+        &self,
+        chat_id: C,
+        rich_message: InputRichMessage,
+    ) -> Self::SendRichMessage
+    where
+        C: Into<Recipient>;
+
     type ForwardMessage: Request<Payload = ForwardMessage, Err = Self::Err>;
 
     /// For Telegram documentation see [`ForwardMessage`].
@@ -442,6 +453,18 @@ pub trait Requester {
 
     /// For Telegram documentation see [`SendMessageDraft`].
     fn send_message_draft<C>(&self, chat_id: C, draft_id: i64) -> Self::SendMessageDraft
+    where
+        C: Into<ChatId>;
+
+    type SendRichMessageDraft: Request<Payload = SendRichMessageDraft, Err = Self::Err>;
+
+    /// For Telegram documentation see [`SendRichMessageDraft`].
+    fn send_rich_message_draft<C>(
+        &self,
+        chat_id: C,
+        draft_id: i64,
+        rich_message: InputRichMessage,
+    ) -> Self::SendRichMessageDraft
     where
         C: Into<ChatId>;
 
@@ -1013,7 +1036,7 @@ pub trait Requester {
     ) -> Self::EditMessageText
     where
         C: Into<Recipient>,
-        T: Into<String>;
+        T: Into<TextOrRichMessage>;
 
     type EditMessageTextInline: Request<Payload = EditMessageTextInline, Err = Self::Err>;
 
@@ -1025,7 +1048,7 @@ pub trait Requester {
     ) -> Self::EditMessageTextInline
     where
         I: Into<String>,
-        T: Into<String>;
+        T: Into<TextOrRichMessage>;
 
     type EditMessageCaption: Request<Payload = EditMessageCaption, Err = Self::Err>;
 
@@ -1681,6 +1704,7 @@ macro_rules! forward_all {
             copy_message,
             copy_messages,
             send_message,
+            send_rich_message,
             send_photo,
             send_audio,
             send_document,
@@ -1702,6 +1726,7 @@ macro_rules! forward_all {
             send_checklist,
             send_dice,
             send_message_draft,
+            send_rich_message_draft,
             send_chat_action,
             set_message_reaction,
             get_user_profile_photos,

@@ -218,6 +218,8 @@ where
         send_venue,
         send_contact,
         send_dice,
+        send_rich_message,
+        send_rich_message_draft,
         send_chat_action,
         set_message_reaction,
         get_user_profile_photos,

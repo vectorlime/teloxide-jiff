@@ -910,6 +910,12 @@ mod tests {
         // These are exceptions that apply to the types and objects
         // Fields that are usually problematic are better to skip completely
         let mut exceptions = Exceptions::new(vec![
+            // It is one of six `InputMedia*` objects without a name for the union; in
+            // Rust it is the `InputRichMedia` enum
+            Exception::IgnoreObjectField {
+                object: "InputRichMessageMedia".to_owned(),
+                field_name: "media".to_owned(),
+            },
             // The `type` fields is usually a serde tag, and its messy
             Exception::IgnoreFieldName { field_name: "type".to_owned() },
             Exception::IgnoreFieldName { field_name: "transaction_type".to_owned() },

@@ -173,6 +173,24 @@ mod tests {
         .await;
     }
 
+    #[tokio::test]
+    async fn test_send_rich_message() {
+        use crate::types::{
+            InputRichBlockCollage, InputRichBlockPhoto, InputRichMessage, InputRichMessageMedia,
+        };
+
+        let nested = InputRichBlockPhoto::new(InputMediaPhoto::new(InputFile::file("Cargo.toml")));
+        let rich_message = InputRichMessage::blocks([
+            InputRichBlockCollage::new([nested.into()]).into()
+        ])
+        .media([InputRichMessageMedia::new(
+            "doc",
+            InputMediaDocument::new(InputFile::memory(&b"Hello world!"[..])),
+        )]);
+
+        to_form_ref(&payloads::SendRichMessage::new(ChatId(0), rich_message)).unwrap().await;
+    }
+
     fn entities() -> impl Iterator<Item = MessageEntity> {
         <_>::into_iter([
             MessageEntity::new(MessageEntityKind::Url, 0, 0),

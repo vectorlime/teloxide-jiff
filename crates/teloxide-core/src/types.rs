@@ -103,6 +103,7 @@ pub use input_message_content::*;
 pub use input_paid_media::*;
 pub use input_poll_option::*;
 pub use input_profile_photo::*;
+pub use input_rich_message::*;
 pub use input_sticker::*;
 pub use input_story_content::*;
 pub use invoice::*;
@@ -283,6 +284,7 @@ mod input_message_content;
 mod input_paid_media;
 mod input_poll_option;
 mod input_profile_photo;
+mod input_rich_message;
 mod input_sticker;
 mod input_story_content;
 mod invoice;
@@ -412,10 +414,11 @@ mod passport_data;
 mod passport_element_error;
 mod passport_file;
 
-pub use non_telegram_types::{country_code::*, until_date::*};
+pub use non_telegram_types::{country_code::*, text_or_rich_message::*, until_date::*};
 mod non_telegram_types {
     pub(super) mod country_code;
     pub(crate) mod mime;
+    pub(super) mod text_or_rich_message;
     pub(super) mod until_date;
 }
 
