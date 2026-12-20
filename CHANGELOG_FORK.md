@@ -34,6 +34,9 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 
 ### Added
 
+- Bot API 10.1–10.5, Rich Messages, part 1 — rich text:
+  - `RichText` (plain text, a sequence or a formatted kind), `RichTextKind` and the 27 `RichText*` structs
+  - `RichMessageButton`, `RichMessageButtonKind`, `RichMessageButtonStyle`
 - Bot API 9.5–10.3, message drafts:
   - `send_message_draft` method with the `can_stop` and `keep_on_stop` parameters
   - `MessageGenerationStopped` struct, `UpdateKind::StoppedMessageGeneration`, `AllowedUpdate::StoppedMessageGeneration` and the `Update::filter_stopped_message_generation` filter [**BC**]

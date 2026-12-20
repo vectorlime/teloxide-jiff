@@ -46,6 +46,15 @@ Example: `SuggestedPostParameters`
    first test run after that rewrites
    `src/codegen/schema_check/rust_types_check_tests.rs` and fails with "was
    not up-to-date"; run the tests again.
+   The check supports unions of objects only. A union that can also be a
+   string or an array (`RichText`) needs
+   `Exception::RemoveObjectFromChecking` in
+   `src/codegen/schema_check/rust_types_check_codegen.rs`; its member objects
+   are still checked one by one.
+8. Many similar types at once (the `RichText*` family) are better generated
+   by a throwaway script from the official HTML than typed by hand; put
+   them in one file like `types/rich_text.rs` and give every type a JSON
+   round-trip test.
 
 ## Adding a method
 

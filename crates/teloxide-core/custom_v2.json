@@ -26368,6 +26368,1113 @@
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#gamehighscore"
+    },
+    {
+      "name": "RichText",
+      "description": "This object represents a rich formatted text. Currently, it can be either a String for plain text, an Array of RichText, or any of the following types\n\n* [RichTextBold](https://core.telegram.org/bots/api#richtextbold)\n* [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic)\n* [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline)\n* [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough)\n* [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler)\n* [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime)\n* [RichTextTextMention](https://core.telegram.org/bots/api#richtexttextmention)\n* [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript)\n* [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript)\n* [RichTextMarked](https://core.telegram.org/bots/api#richtextmarked)\n* [RichTextCode](https://core.telegram.org/bots/api#richtextcode)\n* [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji)\n* [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression)\n* [RichTextUrl](https://core.telegram.org/bots/api#richtexturl)\n* [RichTextEmailAddress](https://core.telegram.org/bots/api#richtextemailaddress)\n* [RichTextPhoneNumber](https://core.telegram.org/bots/api#richtextphonenumber)\n* [RichTextBankCardNumber](https://core.telegram.org/bots/api#richtextbankcardnumber)\n* [RichTextTonAddress](https://core.telegram.org/bots/api#richtexttonaddress)\n* [RichTextMention](https://core.telegram.org/bots/api#richtextmention)\n* [RichTextHashtag](https://core.telegram.org/bots/api#richtexthashtag)\n* [RichTextCashtag](https://core.telegram.org/bots/api#richtextcashtag)\n* [RichTextBotCommand](https://core.telegram.org/bots/api#richtextbotcommand)\n* [RichTextButton](https://core.telegram.org/bots/api#richtextbutton)\n* [RichTextAnchor](https://core.telegram.org/bots/api#richtextanchor)\n* [RichTextAnchorLink](https://core.telegram.org/bots/api#richtextanchorlink)\n* [RichTextReference](https://core.telegram.org/bots/api#richtextreference)\n* [RichTextReferenceLink](https://core.telegram.org/bots/api#richtextreferencelink)",
+      "type": "any_of",
+      "any_of": [
+        {
+          "type": "string",
+          "enumeration": []
+        },
+        {
+          "type": "array",
+          "array": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextBold"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextItalic"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextUnderline"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextStrikethrough"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextSpoiler"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextDateTime"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextTextMention"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextSubscript"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextSuperscript"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextMarked"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextCode"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextCustomEmoji"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextMathematicalExpression"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextUrl"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextEmailAddress"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextPhoneNumber"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextBankCardNumber"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextTonAddress"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextMention"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextHashtag"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextCashtag"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextBotCommand"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextButton"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextAnchor"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextAnchorLink"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextReference"
+        },
+        {
+          "type": "reference",
+          "reference": "RichTextReferenceLink"
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtext"
+    },
+    {
+      "name": "RichTextBold",
+      "description": "A bold text.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “bold”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "bold",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextbold"
+    },
+    {
+      "name": "RichTextItalic",
+      "description": "An italicized text.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “italic”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "italic",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextitalic"
+    },
+    {
+      "name": "RichTextUnderline",
+      "description": "An underlined text.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “underline”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "underline",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextunderline"
+    },
+    {
+      "name": "RichTextStrikethrough",
+      "description": "A strikethrough text.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “strikethrough”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "strikethrough",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextstrikethrough"
+    },
+    {
+      "name": "RichTextSpoiler",
+      "description": "A text covered by a spoiler.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “spoiler”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "spoiler",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextspoiler"
+    },
+    {
+      "name": "RichTextDateTime",
+      "description": "Formatted date and time.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “date_time”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "date_time",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "unix_time",
+          "description": "The Unix time associated with the entity",
+          "required": true,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "date_time_format",
+          "description": "The string that defines the formatting of the date and time. See date-time entity formatting for more details.",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextdatetime"
+    },
+    {
+      "name": "RichTextTextMention",
+      "description": "A mention of a Telegram user by their identifier.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “text_mention”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "text_mention",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "user",
+          "description": "The mentioned user",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "User"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtexttextmention"
+    },
+    {
+      "name": "RichTextSubscript",
+      "description": "A subscript text.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “subscript”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "subscript",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextsubscript"
+    },
+    {
+      "name": "RichTextSuperscript",
+      "description": "A superscript text.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “superscript”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "superscript",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextsuperscript"
+    },
+    {
+      "name": "RichTextMarked",
+      "description": "A marked text.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “marked”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "marked",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextmarked"
+    },
+    {
+      "name": "RichTextCode",
+      "description": "A monowidth text.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “code”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "code",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextcode"
+    },
+    {
+      "name": "RichTextCustomEmoji",
+      "description": "A custom emoji.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “custom_emoji”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "custom_emoji",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "custom_emoji_id",
+          "description": "Unique identifier of the custom emoji. Use getCustomEmojiStickers to get full information about the sticker.",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "alternative_text",
+          "description": "Alternative emoji for the custom emoji",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextcustomemoji"
+    },
+    {
+      "name": "RichTextMathematicalExpression",
+      "description": "A mathematical expression.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “mathematical_expression”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "mathematical_expression",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "expression",
+          "description": "The expression in LaTeX format",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextmathematicalexpression"
+    },
+    {
+      "name": "RichTextUrl",
+      "description": "A text with a link.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “url”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "url",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "url",
+          "description": "URL of the link",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtexturl"
+    },
+    {
+      "name": "RichTextEmailAddress",
+      "description": "A text with an email address.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “email_address”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "email_address",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "email_address",
+          "description": "The email address",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextemailaddress"
+    },
+    {
+      "name": "RichTextPhoneNumber",
+      "description": "A text with a phone number.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “phone_number”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "phone_number",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "phone_number",
+          "description": "The phone number",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextphonenumber"
+    },
+    {
+      "name": "RichTextBankCardNumber",
+      "description": "A text with a bank card number.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “bank_card_number”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "bank_card_number",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "bank_card_number",
+          "description": "The bank card number",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextbankcardnumber"
+    },
+    {
+      "name": "RichTextTonAddress",
+      "description": "An address in the TON blockchain.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “ton_address”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "ton_address",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the address",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "address",
+          "description": "The address",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtexttonaddress"
+    },
+    {
+      "name": "RichTextMention",
+      "description": "A mention by a username.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “mention”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "mention",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "username",
+          "description": "The username",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextmention"
+    },
+    {
+      "name": "RichTextHashtag",
+      "description": "A hashtag.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “hashtag”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "hashtag",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "hashtag",
+          "description": "The hashtag",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtexthashtag"
+    },
+    {
+      "name": "RichTextCashtag",
+      "description": "A cashtag.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “cashtag”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "cashtag",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "cashtag",
+          "description": "The cashtag",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextcashtag"
+    },
+    {
+      "name": "RichTextBotCommand",
+      "description": "A bot command.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “bot_command”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "bot_command",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "bot_command",
+          "description": "The bot command",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextbotcommand"
+    },
+    {
+      "name": "RichTextButton",
+      "description": "A button.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “button”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "button",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "button",
+          "description": "The button",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichMessageButton"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextbutton"
+    },
+    {
+      "name": "RichTextAnchor",
+      "description": "An anchor.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “anchor”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "anchor",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "name",
+          "description": "The name of the anchor",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextanchor"
+    },
+    {
+      "name": "RichTextAnchorLink",
+      "description": "A link to an anchor.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “anchor_link”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "anchor_link",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The link text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "anchor_name",
+          "description": "The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextanchorlink"
+    },
+    {
+      "name": "RichTextReference",
+      "description": "A reference.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “reference”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "reference",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the reference",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "name",
+          "description": "The name of the reference",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextreference"
+    },
+    {
+      "name": "RichTextReferenceLink",
+      "description": "A link to a reference.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the rich text, always “reference_link”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "reference_link",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "The link text",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "reference_name",
+          "description": "The name of the reference",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richtextreferencelink"
+    },
+    {
+      "name": "RichMessageButton",
+      "description": "This object represents a button in a RichMessage. Exactly one of the fields other than text and style must be used to specify the type of the button.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "text",
+          "description": "Text of the button. May contain only plain text, RichTextCustomEmoji and RichTextDateTime entities.",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "style",
+          "description": "*Optional*. Style of the button. Must be one of “danger”, “success”, “primary”, or “link” (the button is shown as a regular link without borders). Apps may use theme-specific colors for the button background and text based on the style. The style “link” is allowed only for callback buttons.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "url",
+          "description": "*Optional*. HTTP or tg:// URL to be opened when the button is pressed. Links tg://user?id=<user_id> can be used to mention a user by their identifier without using a username, if this is allowed by their privacy settings.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "callback_data",
+          "description": "*Optional*. Data to be sent in a callback query to the bot when the button is pressed, 1-64 bytes",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "web_app",
+          "description": "*Optional*. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account.",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "WebAppInfo"
+          }
+        },
+        {
+          "name": "login_url",
+          "description": "*Optional*. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the Telegram Login Widget. Not supported for ephemeral messages.",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "LoginUrl"
+          }
+        },
+        {
+          "name": "switch_inline_query",
+          "description": "*Optional*. If set, pressing the button will prompt the user to select one of their chats, open that chat and insert the bot's username and the specified inline query in the input field. May be empty, in which case just the bot's username will be inserted. Not supported for messages sent in channel direct messages chats and on behalf of a business account.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "switch_inline_query_current_chat",
+          "description": "*Optional*. If set, pressing the button will insert the bot's username and the specified inline query in the current chat's input field. May be empty, in which case only the bot's username will be inserted. Not supported in channels and for messages sent in channel direct messages chats and on behalf of a business account.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "switch_inline_query_chosen_chat",
+          "description": "*Optional*. If set, pressing the button will prompt the user to select one of their chats of the specified type, open that chat and insert the bot's username and the specified inline query in the input field. Not supported for messages sent in channel direct messages chats and on behalf of a business account.",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "SwitchInlineQueryChosenChat"
+          }
+        },
+        {
+          "name": "copy_text",
+          "description": "*Optional*. A button that copies the specified text to the clipboard",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "CopyTextButton"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": "*Optional*. If set, then the button is disabled and does nothing",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "DisabledButton"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richmessagebutton"
     }
   ]
 }

@@ -227,6 +227,13 @@ affected.
 - A custom `Requester` implementation (your own bot adaptor) must implement
   `send_message_draft`.
 
+**Bot API 10.1–10.5: Rich Messages (in progress).**
+
+New types only, no action needed: `RichText`, `RichTextKind`, the 27
+`RichText*` structs, `RichMessageButton`, `RichMessageButtonKind` and
+`RichMessageButtonStyle`. Nothing uses them yet; the message blocks and the
+methods come in the next steps.
+
 ### 1.6 Not published
 
 All three crates have `publish = false`.

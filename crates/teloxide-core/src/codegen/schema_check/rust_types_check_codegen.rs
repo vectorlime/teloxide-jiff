@@ -1089,6 +1089,10 @@ mod tests {
             Exception::RemoveObjectFromChecking {
                 object: "PassportElementErrorUnspecified".to_owned(),
             },
+            // It is a string, an array or one of the `RichText*` objects, and the check
+            // supports only unions of objects. The `RichText*` objects are checked
+            // one by one.
+            Exception::RemoveObjectFromChecking { object: "RichText".to_owned() },
         ]);
 
         objects_exceptions.extend(vec![
