@@ -434,11 +434,31 @@ pub use recipient::*;
 pub use seconds::*;
 pub use user_id::*;
 
-use serde_with::with_prefix;
-
 // Deserialization prefix for giveaway_message_id field used in GiveawayWinners
 // and ChatBoostSourceGiveaway
-with_prefix!(prefix_giveaway_message_id "giveaway_");
+mod prefix_giveaway_message_id {
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+    use crate::types::MessageId;
+
+    #[derive(Serialize, Deserialize)]
+    struct Prefixed {
+        giveaway_message_id: i32,
+    }
+
+    pub(crate) fn serialize<S: Serializer>(
+        id: &MessageId,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
+        Prefixed { giveaway_message_id: id.0 }.serialize(serializer)
+    }
+
+    pub(crate) fn deserialize<'de, D: Deserializer<'de>>(
+        deserializer: D,
+    ) -> Result<MessageId, D::Error> {
+        Prefixed::deserialize(deserializer).map(|p| MessageId(p.giveaway_message_id))
+    }
+}
 
 /// Converts an `i64` timestamp to a `jiff::Timestamp`, producing serde error
 /// for invalid timestamps

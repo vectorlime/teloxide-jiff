@@ -73,7 +73,8 @@ rustup run nightly-2025-06-12 cargo fmt --all -- --check
 
 `macros,rustls,ctrlc_handler,webhooks-axum` without default features is the
 reference feature set that must always build and pass. Both `cargo tree`
-commands must print `warning: nothing to print.`
+commands must fail with ``package ID specification `chrono` did not match any
+packages``: `chrono` is not even in `Cargo.lock`.
 
 Codegen tests call `rustup run nightly-2025-06-12 rustfmt`; that toolchain must
 be installed. Everything else builds on stable.

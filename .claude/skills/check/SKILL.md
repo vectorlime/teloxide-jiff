@@ -25,8 +25,11 @@ permission prompt only in this exact form.
 
 How to read the results:
 
-- `cargo tree -i chrono` must print `warning: nothing to print.` Any tree means
-  `chrono` is back.
+- `cargo tree -i chrono` must fail with ``package ID specification `chrono` did
+  not match any packages`` (exit code 101): `chrono` is not even in
+  `Cargo.lock`. `warning: nothing to print.` means `chrono` is back in
+  `Cargo.lock` through some optional feature; any tree means it is back in the
+  build. Both must be fixed.
 - `cargo deny` must end with `advisories ok, bans ok, licenses ok, sources ok`.
   Its own notes `no-license-field` (for `vecrem`) and
   `license-exception-not-encountered` (when `throttle` is off) are expected.

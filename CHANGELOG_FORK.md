@@ -6,6 +6,10 @@ Releases are git tags of the form `jiff-N`.
 
 ## unreleased
 
+### Changed
+
+- `serde_with` is used without default features (only `macros`), so `chrono` is no longer in `Cargo.lock`; `prefix_giveaway_message_id` is written by hand instead of `serde_with::with_prefix!`
+
 ## jiff-1 - 2026-12-21
 
 Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
