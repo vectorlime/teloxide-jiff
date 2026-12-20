@@ -438,6 +438,13 @@ pub trait Requester {
     where
         C: Into<Recipient>;
 
+    type SendMessageDraft: Request<Payload = SendMessageDraft, Err = Self::Err>;
+
+    /// For Telegram documentation see [`SendMessageDraft`].
+    fn send_message_draft<C>(&self, chat_id: C, draft_id: i64) -> Self::SendMessageDraft
+    where
+        C: Into<ChatId>;
+
     type SendChatAction: Request<Payload = SendChatAction, Err = Self::Err>;
 
     /// For Telegram documentation see [`SendChatAction`].
@@ -1694,6 +1701,7 @@ macro_rules! forward_all {
             send_poll,
             send_checklist,
             send_dice,
+            send_message_draft,
             send_chat_action,
             set_message_reaction,
             get_user_profile_photos,

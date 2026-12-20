@@ -2473,6 +2473,61 @@ Schema(
             ],
         ),
         Method(
+            names: ("sendMessageDraft", "SendMessageDraft", "send_message_draft"),
+            return_ty: True,
+            doc: Doc(
+                md: "Use this method to stream a partial message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call [sendMessage] with the complete message to persist it in the user's chat. Returns True on success.",
+                md_links: {"sendMessage": "https://core.telegram.org/bots/api#sendmessage"},
+            ),
+            tg_doc: "https://core.telegram.org/bots/api#sendmessagedraft",
+            tg_category: "Available methods",
+            params: [
+                Param(
+                    name: "chat_id",
+                    ty: RawTy("ChatId"),
+                    descr: Doc(md: "Unique identifier for the target private chat")
+                ),
+                Param(
+                    name: "message_thread_id",
+                    ty: Option(RawTy("ThreadId")),
+                    descr: Doc(md: "Unique identifier for the target message thread"),
+                ),
+                Param(
+                    name: "draft_id",
+                    ty: i64,
+                    descr: Doc(md: "Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.")
+                ),
+                Param(
+                    name: "text",
+                    ty: Option(String),
+                    descr: Doc(md: "Text of the message to be sent, 0-4096 characters after entities parsing. Pass an empty text to show a “Thinking…” placeholder.")
+                ),
+                Param(
+                    name: "parse_mode",
+                    ty: Option(RawTy("ParseMode")),
+                    descr: Doc(
+                        md: "Mode for parsing entities in the message text. See [formatting options] for more details.",
+                        md_links: {"formatting options": "https://core.telegram.org/bots/api#formatting-options"}
+                    )
+                ),
+                Param(
+                    name: "entities",
+                    ty: Option(ArrayOf(RawTy("MessageEntity"))),
+                    descr: Doc(md: "A JSON-serialized list of special entities that appear in message text, which can be specified instead of _parse\\_mode_"),
+                ),
+                Param(
+                    name: "can_stop",
+                    ty: Option(bool),
+                    descr: Doc(md: "Pass True to show the user a button to stop further drafts. The bot will receive an Update “stopped\\_message\\_generation” if the user presses the button.")
+                ),
+                Param(
+                    name: "keep_on_stop",
+                    ty: Option(bool),
+                    descr: Doc(md: "Pass True to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.")
+                ),
+            ],
+        ),
+        Method(
             names: ("sendChatAction", "SendChatAction", "send_chat_action"),
             return_ty: True,
             doc: Doc(

@@ -3812,6 +3812,93 @@
       "documentation_link": "https://core.telegram.org/bots/api#senddice"
     },
     {
+      "name": "sendMessageDraft",
+      "description": "Use this method to stream a partial message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call [sendMessage](https://core.telegram.org/bots/api#sendmessage) with the complete message to persist it in the user's chat. Returns *True* on success.",
+      "arguments": [
+        {
+          "name": "chat_id",
+          "description": "Unique identifier for the target private chat",
+          "required": true,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "message_thread_id",
+          "description": "Unique identifier for the target message thread",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "draft_id",
+          "description": "Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.",
+          "required": true,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the message to be sent, 0-4096 characters after entities parsing. Pass an empty text to show a “Thinking…” placeholder.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "min_len": 0,
+            "max_len": 4096,
+            "enumeration": []
+          }
+        },
+        {
+          "name": "parse_mode",
+          "description": "Mode for parsing entities in the message text. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "entities",
+          "description": "A JSON-serialized list of special entities that appear in message text, which can be specified instead of *parse\\_mode*",
+          "required": false,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "MessageEntity"
+            }
+          }
+        },
+        {
+          "name": "can_stop",
+          "description": "Pass *True* to show the user a button to stop further drafts. The bot will receive an [Update](https://core.telegram.org/bots/api#update) “stopped\\_message\\_generation” if the user presses the button.",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        },
+        {
+          "name": "keep_on_stop",
+          "description": "Pass *True* to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        }
+      ],
+      "maybe_multipart": false,
+      "return_type": {
+        "type": "bool",
+        "default": true
+      },
+      "documentation_link": "https://core.telegram.org/bots/api#sendmessagedraft"
+    },
+    {
       "name": "sendChatAction",
       "description": "Use this method when you need to tell the user that something is happening on the bot's side. The status is set for 5 seconds or less (when a message arrives from your bot, Telegram clients clear its typing status). Returns *True* on success.\n\nExample: The [ImageBot](https://web.archive.org/web/20250817052931/https://t.me/imagebot) needs some time to process a request and upload the image. Instead of sending a text message along the lines of “Retrieving image, please wait…”, the bot may use [sendChatAction](https://core.telegram.org/bots/api#sendchataction) with *action* = *upload\\_photo*. The user will see a “sending photo” status for the bot.\n\nWe only recommend using this method when a response from the bot will take a **noticeable** amount of time to arrive.",
       "arguments": [
@@ -10430,6 +10517,15 @@
             "type": "reference",
             "reference": "ChatBoostRemoved"
           }
+        },
+        {
+          "name": "stopped_message_generation",
+          "description": "*Optional*. A user asked the bot to stop the generation of a message",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "MessageGenerationStopped"
+          }
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#update"
@@ -10643,6 +10739,41 @@
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#user"
+    },
+    {
+      "name": "MessageGenerationStopped",
+      "description": "This object describes an update about a user stopping message generation.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "chat",
+          "description": "Chat in which the message is generated",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "Chat"
+          }
+        },
+        {
+          "name": "message_thread_id",
+          "description": "*Optional*. Unique identifier of the message thread in which the message is generated",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "draft_id",
+          "description": "Unique identifier of the message draft which was stopped",
+          "required": true,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#messagegenerationstopped"
     },
     {
       "name": "Chat",

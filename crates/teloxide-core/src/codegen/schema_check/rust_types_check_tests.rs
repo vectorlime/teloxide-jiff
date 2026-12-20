@@ -113,6 +113,13 @@ fn test_rust_objects() {
     );
     check_object(
         api_schema.clone(),
+        schema_for!(MessageGenerationStopped),
+        "MessageGenerationStopped".to_owned(),
+        &mut errors,
+        &exceptions,
+    );
+    check_object(
+        api_schema.clone(),
         schema_for!(Chat),
         "Chat".to_owned(),
         &mut errors,

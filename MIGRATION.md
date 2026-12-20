@@ -214,6 +214,19 @@ affected.
 +let correct: Option<u8> = poll.correct_option_ids.as_ref().and_then(|ids| ids.first().copied());
 ```
 
+**Bot API 9.5–10.3: message drafts.**
+
+- New method `send_message_draft(chat_id, draft_id)` with the setters
+  `message_thread_id`, `text`, `parse_mode`, `entities`, `can_stop` and
+  `keep_on_stop`. No action needed.
+- `UpdateKind` has a new variant
+  `StoppedMessageGeneration(MessageGenerationStopped)` and `AllowedUpdate` has
+  a new variant `StoppedMessageGeneration`. Exhaustive `match`es on these
+  enums need a new arm. In a dispatcher use
+  `Update::filter_stopped_message_generation()`.
+- A custom `Requester` implementation (your own bot adaptor) must implement
+  `send_message_draft`.
+
 ### 1.6 Not published
 
 All three crates have `publish = false`.

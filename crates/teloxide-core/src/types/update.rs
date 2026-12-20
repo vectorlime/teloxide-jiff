@@ -5,8 +5,8 @@ use serde_json::Value;
 use crate::types::{
     BusinessConnection, BusinessMessagesDeleted, CallbackQuery, Chat, ChatBoostRemoved,
     ChatBoostUpdated, ChatJoinRequest, ChatMemberUpdated, ChosenInlineResult, InlineQuery, Message,
-    MessageReactionCountUpdated, MessageReactionUpdated, PaidMediaPurchased, Poll, PollAnswer,
-    PreCheckoutQuery, ShippingQuery, User,
+    MessageGenerationStopped, MessageReactionCountUpdated, MessageReactionUpdated,
+    PaidMediaPurchased, Poll, PollAnswer, PreCheckoutQuery, ShippingQuery, User,
 };
 
 /// This [object] represents an incoming update.
@@ -153,6 +153,9 @@ pub enum UpdateKind {
     /// chat to receive these updates.
     RemovedChatBoost(ChatBoostRemoved),
 
+    /// A user asked the bot to stop the generation of a message.
+    StoppedMessageGeneration(MessageGenerationStopped),
+
     /// An error that happened during deserialization.
     ///
     /// This allows `teloxide` to continue working even if telegram adds a new
@@ -197,9 +200,11 @@ impl Update {
             ChatBoost(b) => return b.boost.source.user(),
             RemovedChatBoost(b) => return b.source.user(),
 
-            MessageReactionCount(_) | DeletedBusinessMessages(_) | Poll(_) | Error(_) => {
-                return None
-            }
+            MessageReactionCount(_)
+            | DeletedBusinessMessages(_)
+            | Poll(_)
+            | StoppedMessageGeneration(_)
+            | Error(_) => return None,
         };
 
         Some(from)
@@ -292,6 +297,7 @@ impl Update {
             | UpdateKind::MessageReactionCount(_)
             | UpdateKind::BusinessConnection(_)
             | UpdateKind::DeletedBusinessMessages(_)
+            | UpdateKind::StoppedMessageGeneration(_)
             | UpdateKind::Error(_) => i5(empty()),
         }
     }
@@ -317,6 +323,7 @@ impl Update {
             ChatBoost(b) => &b.chat,
             RemovedChatBoost(b) => &b.chat,
             DeletedBusinessMessages(m) => &m.chat,
+            StoppedMessageGeneration(s) => &s.chat,
 
             InlineQuery(_)
             | BusinessConnection(_)
@@ -452,6 +459,10 @@ impl<'de> Deserialize<'de> for UpdateKind {
                             .next_value::<ChatBoostRemoved>()
                             .ok()
                             .map(UpdateKind::RemovedChatBoost),
+                        "stopped_message_generation" => map
+                            .next_value::<MessageGenerationStopped>()
+                            .ok()
+                            .map(UpdateKind::StoppedMessageGeneration),
                         _ => Some(empty_error()),
                     })
                     .unwrap_or_else(empty_error);
@@ -525,6 +536,9 @@ impl Serialize for UpdateKind {
             UpdateKind::ChatBoost(v) => s.serialize_newtype_variant(name, 21, "chat_boost", v),
             UpdateKind::RemovedChatBoost(v) => {
                 s.serialize_newtype_variant(name, 22, "removed_chat_boost", v)
+            }
+            UpdateKind::StoppedMessageGeneration(v) => {
+                s.serialize_newtype_variant(name, 23, "stopped_message_generation", v)
             }
             UpdateKind::Error(v) => v.serialize(s),
         }
@@ -1227,5 +1241,39 @@ mod test {
             }
             _ => panic!("Expected `PurchasedPaidMedia`"),
         }
+    }
+
+    #[test]
+    fn stopped_message_generation() {
+        let json = r#"
+        {
+            "update_id": 573255268,
+            "stopped_message_generation": {
+                "chat": {
+                    "id": 408258968,
+                    "first_name": "Hirrolot",
+                    "username": "hirrolot",
+                    "type": "private"
+                },
+                "message_thread_id": 12,
+                "draft_id": 5
+            }
+        }
+        "#;
+
+        let update: Update = serde_json::from_str(json).unwrap();
+        assert_eq!(update.id, UpdateId(573255268));
+        assert_eq!(update.chat().map(|chat| chat.id), Some(ChatId(408258968)));
+        assert!(update.from().is_none());
+
+        let UpdateKind::StoppedMessageGeneration(stopped) = &update.kind else {
+            panic!("Expected `StoppedMessageGeneration`")
+        };
+        assert_eq!(stopped.thread_id, Some(crate::types::ThreadId(MessageId(12))));
+        assert_eq!(stopped.draft_id, 5);
+
+        let serialized = serde_json::to_string(&update).unwrap();
+        assert!(serialized.contains(r#""stopped_message_generation":{"#));
+        assert_eq!(serde_json::from_str::<Update>(&serialized).unwrap(), update);
     }
 }

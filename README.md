@@ -13,7 +13,8 @@
 >   fork builds on stable Rust.
 > - **Added Bot API** on top of upstream's 9.2: disabled inline buttons (`DisabledButton`) and
 >   `force_reply` in `InlineKeyboardMarkup` and `KeyboardMarkup` (Bot API 10.3); quizzes with
->   several correct answers, `correct_option_ids` (Bot API 9.6).
+>   several correct answers, `correct_option_ids` (Bot API 9.6); `sendMessageDraft` with
+>   `can_stop`/`keep_on_stop` and the `MessageGenerationStopped` update (Bot API 9.5–10.3).
 >
 > Forked from upstream commit
 > [`85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`](https://github.com/teloxide/teloxide/commit/85a3a62bcd5c893d20ded768f6a0e0205e16f6d9)

@@ -220,6 +220,7 @@ where
         send_poll,
         send_checklist,
         send_dice,
+        send_message_draft,
         send_chat_action,
         set_message_reaction,
         get_user_profile_photos,
@@ -540,6 +541,12 @@ trait ErasableRequester<'a> {
     ) -> ErasedRequest<'a, SendChecklist, Self::Err>;
 
     fn send_dice(&self, chat_id: Recipient) -> ErasedRequest<'a, SendDice, Self::Err>;
+
+    fn send_message_draft(
+        &self,
+        chat_id: ChatId,
+        draft_id: i64,
+    ) -> ErasedRequest<'a, SendMessageDraft, Self::Err>;
 
     fn send_chat_action(
         &self,
@@ -1519,6 +1526,14 @@ where
 
     fn send_dice(&self, chat_id: Recipient) -> ErasedRequest<'a, SendDice, Self::Err> {
         Requester::send_dice(self, chat_id).erase()
+    }
+
+    fn send_message_draft(
+        &self,
+        chat_id: ChatId,
+        draft_id: i64,
+    ) -> ErasedRequest<'a, SendMessageDraft, Self::Err> {
+        Requester::send_message_draft(self, chat_id, draft_id).erase()
     }
 
     fn send_chat_action(

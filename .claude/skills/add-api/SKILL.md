@@ -61,8 +61,8 @@ Example: `approveSuggestedPost`. It is registered in these places:
 5. `crates/teloxide-core/src/payloads/setters.rs` — `...Setters as _`
    (generated).
 6. `crates/teloxide-core/src/requests/requester.rs` — the associated type and
-   method in the `Requester` trait, and the name in the `forward_all!` list
-   (generated).
+   method in the `Requester` trait (generated), and the name in the
+   `forward_all!` list in the same file (by hand).
 7. `crates/teloxide-core/src/local_macros.rs` — a
    `(@method approve_suggested_post ...)` arm in `requester_forward!`
    (generated).
