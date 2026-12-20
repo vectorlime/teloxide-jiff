@@ -13,7 +13,6 @@
 //! # #[cfg(feature = "ctrlc_handler")]
 //! # #[tokio::main]
 //! # async fn main() {
-//! pretty_env_logger::init();
 //! log::info!("Starting throw dice bot...");
 //!
 //! let bot = Bot::from_env();
@@ -114,7 +113,7 @@
 // [1]: https://github.com/rust-lang/rustfmt/issues/4210
 // [2]: https://github.com/rust-lang/rustfmt/issues/4787
 // [3]: https://github.com/rust-lang/rust/issues/82768#issuecomment-803935643
-#![cfg_attr(feature = "nightly", cfg_attr(feature = "nightly", doc = include_str!("features.md")))]
+#![cfg_attr(feature = "full", cfg_attr(feature = "full", doc = include_str!("features.md")))]
 // https://github.com/teloxide/teloxide/raw/master/media/teloxide-logo.svg doesn't work in html_logo_url, I don't know why.
 #![doc(
     html_logo_url = "https://github.com/teloxide/teloxide/raw/master/media/teloxide-logo.png",
@@ -125,7 +124,6 @@
 // $ cargo docs --open
 // ```
 // (docs is an alias from `.cargo/config.toml`)
-#![cfg_attr(all(docsrs, feature = "nightly"), feature(doc_cfg))]
 #![forbid(unsafe_code)]
 #![warn(rustdoc::broken_intra_doc_links)]
 #![allow(clippy::match_bool)]
@@ -156,8 +154,8 @@ pub use teloxide_macros as macros;
 pub use dispatching::{filter_command, filter_mention_command};
 pub use dptree::{self, case as handler};
 
-#[cfg(all(feature = "nightly", doctest))]
-#[cfg_attr(feature = "nightly", cfg_attr(feature = "nightly", doc = include_str!("../../../README.md")))]
+#[cfg(all(feature = "full", doctest))]
+#[cfg_attr(feature = "full", cfg_attr(feature = "full", doc = include_str!("../../../README.md")))]
 enum ReadmeDocTests {}
 
 use teloxide_core::requests::ResponseResult;

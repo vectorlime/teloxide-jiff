@@ -1,23 +1,41 @@
+> [!IMPORTANT]
+> **This is `teloxide-jiff`, an unofficial fork of [teloxide](https://github.com/teloxide/teloxide).**
+> It is not affiliated with or endorsed by the teloxide maintainers.
+>
+> What is different from upstream:
+>
+> - **`jiff` instead of `chrono`.** Every date in the public API is a `jiff::Timestamp`, and
+>   `Seconds::signed_duration()` returns a `jiff::SignedDuration`. `chrono` is not in the
+>   dependency tree.
+> - **Removed:** the dialogues subsystem (`dispatching::dialogue`, all storages and serializers)
+>   and the Cargo features `native-tls`, `nightly`, `redis-storage`, `sqlite-storage-*`,
+>   `postgres-storage-*`, `bincode-serializer`, `cbor-serializer`. TLS is `rustls` only, and the
+>   fork builds on stable Rust.
+> - **Added Bot API:** nothing beyond upstream yet (Bot API 9.2).
+>
+> Forked from upstream commit
+> [`85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`](https://github.com/teloxide/teloxide/commit/85a3a62bcd5c893d20ded768f6a0e0205e16f6d9)
+> (`master`, 115 commits after `v0.17.0`). Crate names and versions are unchanged, so
+> `use teloxide::...` keeps working.
+>
+> The fork is **not published on crates.io**. Depend on it by git tag:
+>
+> ```toml
+> [dependencies]
+> teloxide = { git = "https://github.com/vectorlime/teloxide-jiff", tag = "jiff-1", default-features = false, features = ["macros", "rustls", "ctrlc_handler"] }
+> ```
+>
+> See [MIGRATION.md](MIGRATION.md) for every public API change relative to teloxide 0.17.0 and
+> [CHANGELOG_FORK.md](CHANGELOG_FORK.md) for the fork's own history. The original README follows.
+
 <div align="center">
   <img src="https://github.com/teloxide/teloxide/blob/master/media/teloxide-logo.png?raw=true" width="250"/>
   <h1><code>teloxide</code></h1>
-  <a href="https://docs.rs/teloxide/">
-    <img src="https://docs.rs/teloxide/badge.svg">
-  </a>
-  <a href="https://github.com/teloxide/teloxide/actions">
-    <img src="https://github.com/teloxide/teloxide/workflows/Continuous%20integration/badge.svg">
-  </a>
-  <a href="https://crates.io/crates/teloxide">
-    <img src="https://img.shields.io/crates/v/teloxide.svg">
-  </a>
   <a href="https://core.telegram.org/bots/api">
     <img src="https://img.shields.io/badge/API%20coverage-Up%20to%209.2%20(inclusively)-green.svg">
   </a>
   <a href="https://t.me/teloxide">
     <img src="https://img.shields.io/badge/support-t.me%2Fteloxide-blueviolet">
-  </a>
-  <a href="https://devpod.sh/open#https://github.com/teloxide/teloxide">
-    <img src="https://img.shields.io/badge/Open_in-DevPod-blueviolet">
   </a>
 
   A full-featured framework that empowers you to easily build [Telegram bots](https://telegram.org/blog/bot-revolution) using [Rust](https://www.rust-lang.org/). It handles all the difficult stuff so you can focus only on your business logic.
@@ -31,12 +49,6 @@
 [chain of responsibility]: https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern
 
  - **Feature-rich.** You can use both long polling and webhooks, configure an underlying HTTPS client, set a custom URL of a Telegram API server, do graceful shutdown, and much more.
-
- - **Simple dialogues.** Our dialogues subsystem is simple and easy-to-use, and, furthermore, is agnostic of how/where dialogues are stored. For example, you can simply replace one line to achieve [persistence]. Out-of-the-box storages include [Redis] and [Sqlite].
-
-[persistence]: https://en.wikipedia.org/wiki/Persistence_(computer_science)
-[Redis]: https://redis.io/
-[Sqlite]: https://www.sqlite.org
 
  - **Strongly typed commands.** Define bot commands as an `enum` and `teloxide` will parse them automatically — just like JSON structures in [`serde-json`] and command-line arguments in [`structopt`].
 
@@ -64,10 +76,6 @@ $ $env:TELOXIDE_TOKEN=<Your token here>
 # If you're using stable
 $ rustup update stable
 $ rustup override set stable
-
-# If you're using nightly
-$ rustup update nightly
-$ rustup override set nightly
 ```
 
  5. Run `cargo new my_bot`, enter the directory and put these lines into your `Cargo.toml`:
@@ -75,7 +83,6 @@ $ rustup override set nightly
 [dependencies]
 teloxide = { version = "0.17.0", features = ["macros"] }
 log = "0.4"
-pretty_env_logger = "0.5"
 tokio = { version =  "1.39", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -91,14 +98,12 @@ teloxide = { git = "https://github.com/teloxide/teloxide.git", features = ["macr
 
 This bot replies with a dice to each received message:
 
-[[`examples/throw_dice.rs`](crates/teloxide/examples/throw_dice.rs)]
 
 ```rust,no_run
 use teloxide::prelude::*;
 
 #[tokio::main]
 async fn main() {
-    pretty_env_logger::init();
     log::info!("Starting throw dice bot...");
 
     let bot = Bot::from_env();
@@ -126,14 +131,12 @@ Commands are strongly typed and defined declaratively, similar to how we define 
 [structopt]: https://docs.rs/structopt/0.3.9/structopt/
 [serde-json]: https://github.com/serde-rs/json
 
-[[`examples/command.rs`](crates/teloxide/examples/command.rs)]
 
 ```rust,no_run
 use teloxide::{prelude::*, utils::command::BotCommands};
 
 #[tokio::main]
 async fn main() {
-    pretty_env_logger::init();
     log::info!("Starting command bot...");
 
     let bot = Bot::from_env();
@@ -172,127 +175,6 @@ async fn answer(bot: Bot, msg: Message, cmd: Command) -> ResponseResult<()> {
     <img src="https://github.com/teloxide/teloxide/blob/master/media/command.gif?raw=true" width="420" />
 </div>
 
-### Dialogues management
-
-A dialogue is typically described by an enumeration where each variant is one possible state of the dialogue. There are also _state handler functions_, which may turn a dialogue from one state to another, thereby forming an [FSM].
-
-[FSM]: https://en.wikipedia.org/wiki/Finite-state_machine
-
-Below is a bot that asks you three questions and then sends the answers back to you:
-
-[[`examples/dialogue.rs`](crates/teloxide/examples/dialogue.rs)]
-
-```rust,ignore
-use teloxide::{dispatching::dialogue::InMemStorage, prelude::*};
-
-type MyDialogue = Dialogue<State, InMemStorage<State>>;
-type HandlerResult = Result<(), Box<dyn std::error::Error + Send + Sync>>;
-
-#[derive(Clone, Default)]
-pub enum State {
-    #[default]
-    Start,
-    ReceiveFullName,
-    ReceiveAge {
-        full_name: String,
-    },
-    ReceiveLocation {
-        full_name: String,
-        age: u8,
-    },
-}
-
-#[tokio::main]
-async fn main() {
-    pretty_env_logger::init();
-    log::info!("Starting dialogue bot...");
-
-    let bot = Bot::from_env();
-
-    Dispatcher::builder(
-        bot,
-        Update::filter_message()
-            .enter_dialogue::<Message, InMemStorage<State>, State>()
-            .branch(dptree::case![State::Start].endpoint(start))
-            .branch(dptree::case![State::ReceiveFullName].endpoint(receive_full_name))
-            .branch(dptree::case![State::ReceiveAge { full_name }].endpoint(receive_age))
-            .branch(
-                dptree::case![State::ReceiveLocation { full_name, age }].endpoint(receive_location),
-            ),
-    )
-    .dependencies(dptree::deps![InMemStorage::<State>::new()])
-    .enable_ctrlc_handler()
-    .build()
-    .dispatch()
-    .await;
-}
-
-async fn start(bot: Bot, dialogue: MyDialogue, msg: Message) -> HandlerResult {
-    bot.send_message(msg.chat.id, "Let's start! What's your full name?").await?;
-    dialogue.update(State::ReceiveFullName).await?;
-    Ok(())
-}
-
-async fn receive_full_name(bot: Bot, dialogue: MyDialogue, msg: Message) -> HandlerResult {
-    match msg.text() {
-        Some(text) => {
-            bot.send_message(msg.chat.id, "How old are you?").await?;
-            dialogue.update(State::ReceiveAge { full_name: text.into() }).await?;
-        }
-        None => {
-            bot.send_message(msg.chat.id, "Send me plain text.").await?;
-        }
-    }
-
-    Ok(())
-}
-
-async fn receive_age(
-    bot: Bot,
-    dialogue: MyDialogue,
-    full_name: String, // Available from `State::ReceiveAge`.
-    msg: Message,
-) -> HandlerResult {
-    match msg.text().map(|text| text.parse::<u8>()) {
-        Some(Ok(age)) => {
-            bot.send_message(msg.chat.id, "What's your location?").await?;
-            dialogue.update(State::ReceiveLocation { full_name, age }).await?;
-        }
-        _ => {
-            bot.send_message(msg.chat.id, "Send me a number.").await?;
-        }
-    }
-
-    Ok(())
-}
-
-async fn receive_location(
-    bot: Bot,
-    dialogue: MyDialogue,
-    (full_name, age): (String, u8), // Available from `State::ReceiveLocation`.
-    msg: Message,
-) -> HandlerResult {
-    match msg.text() {
-        Some(location) => {
-            let report = format!("Full name: {full_name}\nAge: {age}\nLocation: {location}");
-            bot.send_message(msg.chat.id, report).await?;
-            dialogue.exit().await?;
-        }
-        None => {
-            bot.send_message(msg.chat.id, "Send me plain text.").await?;
-        }
-    }
-
-    Ok(())
-}
-```
-
-<div align="center">
-    <img src="https://github.com/teloxide/teloxide/blob/master/media/dialogue.gif?raw=true" width="420" />
-</div>
-
-[More examples >>](crates/teloxide/examples/)
-
 ## Testing
 
 The community has made a crate called [`teloxide_tests`](https://github.com/LasterAlex/teloxide_tests) for testing `teloxide` bots.
@@ -325,17 +207,7 @@ A: No, only the bots API.
 
 **Q: Can I use webhooks?**
 
-A: You can! `teloxide` has a built-in support for webhooks in `dispatching::update_listeners::webhooks` module. See how it's used in [`examples/ngrok_ping_pong_bot.rs`](crates/teloxide/examples/ngrok_ping_pong.rs) and [`examples/heroku_ping_pong_bot.rs`](crates/teloxide/examples/heroku_ping_pong.rs).
-
-**Q: Can I handle both callback queries and messages within a single dialogue?**
-
-A: Yes, see [`examples/purchase.rs`](crates/teloxide/examples/purchase.rs).
-
-**Q: How can I organize complex logic?**
-
-A: You can use [`CommonVoiceBot`] as an example of a bot with a nested dialogue structure distributed across different files.
-
-[`CommonVoiceBot`]: https://gitlab.com/alenpaulvarghese/commonvoicebot
+A: You can! `teloxide` has a built-in support for webhooks in `dispatching::update_listeners::webhooks` module.
 
 **Q: Where can I find a WebApp example?**
 

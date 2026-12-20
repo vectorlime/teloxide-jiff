@@ -1,0 +1,24 @@
+# cargo-deny: RustSec advisories and banned crates.
+# Run in the workspace root: cargo deny --all-features check advisories bans sources
+#
+# An advisory may be ignored only with the owner's consent and a reason why it
+# does not affect this fork.
+
+[advisories]
+ignore = []
+
+[bans]
+multiple-versions = "allow"
+deny = [
+    { crate = "chrono", reason = "this fork exists to remove it" },
+    { crate = "chrono-tz", reason = "this fork exists to remove it" },
+    { crate = "bincode", reason = "unmaintained" },
+    { crate = "openssl", reason = "TLS only via rustls" },
+    { crate = "openssl-sys", reason = "TLS only via rustls" },
+    { crate = "openssl-src", reason = "TLS only via rustls" },
+    { crate = "native-tls", reason = "TLS only via rustls" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

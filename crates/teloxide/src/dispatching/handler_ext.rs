@@ -1,14 +1,9 @@
 use crate::{
-    dispatching::{
-        dialogue::{GetChatId, Storage},
-        DpHandlerDescription,
-    },
+    dispatching::DpHandlerDescription,
     types::{Me, Message},
     utils::command::BotCommands,
 };
 use dptree::Handler;
-
-use std::fmt::Debug;
 
 /// Extension methods for working with `dptree` handlers.
 pub trait HandlerExt<Output> {
@@ -34,37 +29,6 @@ pub trait HandlerExt<Output> {
     fn filter_mention_command<C>(self) -> Self
     where
         C: BotCommands + Send + Sync + 'static;
-
-    /// Passes [`Dialogue<D, S>`] and `D` as handler dependencies.
-    ///
-    /// It does so by the following steps:
-    ///
-    ///  1. If an incoming update has no chat ID ([`GetChatId::chat_id`] returns
-    ///     `None`), the rest of the chain will not be executed. Otherwise,
-    ///     passes `Dialogue::new(storage, chat_id)` forwards.
-    ///  2. If [`Dialogue::get_or_default`] on the passed dialogue returns `Ok`,
-    ///     passes the dialogue state forwards. Otherwise, logs an error and the
-    ///     rest of the chain is not executed.
-    ///
-    /// If `TELOXIDE_DIALOGUE_BEHAVIOUR` environmental variable exists and is
-    /// equal to "default", this function will not panic if it can't get the
-    /// dialogue (if, for example, the state enum was updated). Setting the
-    /// value to "panic" will return the initial behaviour.
-    ///
-    /// ## Dependency requirements
-    ///
-    ///  - `Arc<S>`
-    ///  - `Upd`
-    ///
-    /// [`Dialogue<D, S>`]: super::dialogue::Dialogue
-    /// [`Dialogue::get_or_default`]: super::dialogue::Dialogue::get_or_default
-    #[must_use]
-    fn enter_dialogue<Upd, S, D>(self) -> Self
-    where
-        S: Storage<D> + ?Sized + Send + Sync + 'static,
-        <S as Storage<D>>::Error: Debug + Send,
-        D: Default + Clone + Send + Sync + 'static,
-        Upd: GetChatId + Clone + Send + Sync + 'static;
 }
 
 impl<Output> HandlerExt<Output> for Handler<'static, Output, DpHandlerDescription>
@@ -83,16 +47,6 @@ where
         C: BotCommands + Send + Sync + 'static,
     {
         self.chain(filter_mention_command::<C, Output>())
-    }
-
-    fn enter_dialogue<Upd, S, D>(self) -> Self
-    where
-        S: Storage<D> + ?Sized + Send + Sync + 'static,
-        <S as Storage<D>>::Error: Debug + Send,
-        D: Default + Clone + Send + Sync + 'static,
-        Upd: GetChatId + Clone + Send + Sync + 'static,
-    {
-        self.chain(super::dialogue::enter::<Upd, S, D, Output>())
     }
 }
 
@@ -157,8 +111,8 @@ where
 #[cfg(feature = "macros")]
 mod tests {
     use crate::{self as teloxide, dispatching::UpdateFilterExt, utils::command::BotCommands};
-    use chrono::DateTime;
     use dptree::deps;
+    use jiff::Timestamp;
     use teloxide_core::types::{
         Chat, ChatId, ChatKind, ChatPrivate, LinkPreviewOptions, Me, MediaKind, MediaText, Message,
         MessageCommon, MessageId, MessageKind, Update, UpdateId, UpdateKind, User, UserId,
@@ -174,7 +128,7 @@ mod tests {
 
     fn make_update(text: String) -> Update {
         let timestamp = 1_569_518_829;
-        let date = DateTime::from_timestamp(timestamp, 0).unwrap();
+        let date = Timestamp::from_second(timestamp).unwrap();
         Update {
             id: UpdateId(326_170_274),
             kind: UpdateKind::Message(Message {

@@ -114,7 +114,7 @@ mod tests {
             ChatId(0),
             [
                 InputMedia::Photo(
-                    InputMediaPhoto::new(InputFile::file("../../media/teloxide-core-logo.png"))
+                    InputMediaPhoto::new(InputFile::file("Cargo.toml"))
                         .caption(CAPTION)
                         .parse_mode(ParseMode::MarkdownV2)
                         .caption_entities(entities()),
@@ -124,11 +124,9 @@ mod tests {
                 ),
                 InputMedia::Animation(
                     InputMediaAnimation::new(InputFile::read(
-                        File::open("../../media/example.gif").await.unwrap(),
+                        File::open("Cargo.toml").await.unwrap(),
                     ))
-                    .thumbnail(InputFile::read(
-                        File::open("../../media/teloxide-core-logo.png").await.unwrap(),
-                    ))
+                    .thumbnail(InputFile::read(File::open("Cargo.toml").await.unwrap()))
                     .duration(17),
                 ),
                 InputMedia::Audio(
@@ -167,14 +165,9 @@ mod tests {
     #[tokio::test]
     async fn test_send_animation() {
         to_form_ref(
-            &payloads::SendAnimation::new(
-                ChatId(0),
-                InputFile::file("../../media/teloxide-core-logo.png"),
-            )
-            .caption_entities(entities())
-            .thumbnail(InputFile::read(
-                File::open("../../media/teloxide-core-logo.png").await.unwrap(),
-            )),
+            &payloads::SendAnimation::new(ChatId(0), InputFile::file("Cargo.toml"))
+                .caption_entities(entities())
+                .thumbnail(InputFile::read(File::open("Cargo.toml").await.unwrap())),
         )
         .unwrap()
         .await;

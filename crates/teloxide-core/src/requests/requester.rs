@@ -139,7 +139,6 @@ use crate::{errors::AsResponseParameters, payloads::*, requests::Request, types:
 /// [`Throttle`]: crate::adaptors::Throttle
 /// [`RequesterExt`]: crate::requests::RequesterExt
 /// [`.parse_mode(...)`]: crate::requests::RequesterExt::parse_mode
-#[cfg_attr(all(any(docsrs, dep_docsrs), feature = "nightly"), doc(notable_trait))]
 pub trait Requester {
     /// Error type returned by all requests.
     type Err: std::error::Error + Send + AsResponseParameters;

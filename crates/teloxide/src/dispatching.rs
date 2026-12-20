@@ -4,23 +4,9 @@
 //! [chain of responsibility] pattern enriched with a number of combinator
 //! functions, which together form an instance of the [`dptree::Handler`] type.
 //!
-//! Take [`examples/purchase.rs`] as an example of dispatching logic. First, we
-//! define a type named `State` to represent the current state of a dialogue:
-//!
-//! ```no_run
-//! #[derive(Clone, Default)]
-//! pub enum State {
-//!     #[default]
-//!     Start,
-//!     ReceiveFullName,
-//!     ReceiveProductChoice {
-//!         full_name: String,
-//!     },
-//! }
-//! ```
-//!
-//! Then, we define a type `Command` to represent user commands such as
-//! `/start` or `/help`:
+//! Take a bot with a few commands and an inline keyboard as an example of
+//! dispatching logic. First, we define a type `Command` to represent user
+//! commands such as `/start` or `/help`:
 //!
 //! ```no_run
 //! # #[cfg(feature = "macros")] {
@@ -30,59 +16,48 @@
 //! enum Command {
 //!     #[command(description = "display this text.")]
 //!     Help,
-//!     #[command(description = "start the purchase procedure.")]
+//!     #[command(description = "show the greeting.")]
 //!     Start,
-//!     #[command(description = "cancel the purchase procedure.")]
-//!     Cancel,
+//!     #[command(description = "repeat the given text.")]
+//!     Echo(String),
 //! }
 //! # }
 //! ```
 //!
 //! Now the key question: how to elegantly dispatch on different combinations of
-//! `State`, `Command`, and Telegram updates? -- i.e., we may want to execute
-//! specific endpoints only in response to specific user commands and while we
-//! are in a given dialogue state (and possibly under other circumstances!). The
-//! solution is to use [`dptree`]:
+//! `Command` and Telegram updates? -- i.e., we may want to execute specific
+//! endpoints only in response to specific user commands (and possibly under
+//! other circumstances!). The solution is to use [`dptree`]:
 //!
 //! ```no_run
 //! # #[cfg(feature = "macros")] {
 //! # // That's a lot of context needed to compile this, oof
-//! # use teloxide::dispatching::{UpdateHandler, UpdateFilterExt, dialogue, dialogue::InMemStorage};
+//! # use teloxide::dispatching::{UpdateHandler, UpdateFilterExt};
 //! # use teloxide::utils::command::BotCommands;
 //! # use teloxide::types::Update;
-//! # #[derive(Clone, Default)] pub enum State { #[default] Start, ReceiveFullName, ReceiveProductChoice { full_name: String } }
-//! # #[derive(BotCommands, Clone)] enum Command { Help, Start, Cancel }
+//! # #[derive(BotCommands, Clone)] enum Command { Help, Start, Echo(String) }
 //! # type HandlerResult = Result<(), Box<dyn std::error::Error + Send + Sync>>;
 //! # async fn help() -> HandlerResult { Ok(()) }
 //! # async fn start() -> HandlerResult { Ok(()) }
-//! # async fn cancel() -> HandlerResult { Ok(()) }
-//! # async fn receive_full_name() -> HandlerResult { Ok(()) }
-//! # async fn invalid_state() -> HandlerResult { Ok(()) }
-//! # async fn receive_product_selection() -> HandlerResult { Ok(()) }
+//! # async fn echo() -> HandlerResult { Ok(()) }
+//! # async fn invalid_input() -> HandlerResult { Ok(()) }
+//! # async fn button_pressed() -> HandlerResult { Ok(()) }
 //! #
 //! fn schema() -> UpdateHandler<Box<dyn std::error::Error + Send + Sync + 'static>> {
 //!     use dptree::case;
 //!
 //!     let command_handler = teloxide::filter_command::<Command, _>()
-//!         .branch(
-//!             case![State::Start]
-//!                 .branch(case![Command::Help].endpoint(help))
-//!                 .branch(case![Command::Start].endpoint(start)),
-//!         )
-//!         .branch(case![Command::Cancel].endpoint(cancel));
+//!         .branch(case![Command::Help].endpoint(help))
+//!         .branch(case![Command::Start].endpoint(start))
+//!         .branch(case![Command::Echo(text)].endpoint(echo));
 //!
 //!     let message_handler = Update::filter_message()
 //!         .branch(command_handler)
-//!         .branch(case![State::ReceiveFullName].endpoint(receive_full_name))
-//!         .branch(dptree::endpoint(invalid_state));
+//!         .branch(dptree::endpoint(invalid_input));
 //!
-//!     let callback_query_handler = Update::filter_callback_query().branch(
-//!         case![State::ReceiveProductChoice { full_name }].endpoint(receive_product_selection),
-//!     );
+//!     let callback_query_handler = Update::filter_callback_query().endpoint(button_pressed);
 //!
-//!     dialogue::enter::<Update, InMemStorage<State>, State, _>()
-//!         .branch(message_handler)
-//!         .branch(callback_query_handler)
+//!     dptree::entry().branch(message_handler).branch(callback_query_handler)
 //! }
 //! # }
 //! ```
@@ -110,33 +85,27 @@
 //! ```no_run
 //! # use teloxide::Bot;
 //! # use teloxide::types::{Message, CallbackQuery};
-//! # use teloxide::dispatching::dialogue::{InMemStorage, Dialogue};
-//! # enum State{}
+//! # #[derive(Clone)] struct Config;
 //! #
-//! type MyDialogue = Dialogue<State, InMemStorage<State>>;
 //! type HandlerResult = Result<(), Box<dyn std::error::Error + Send + Sync>>;
 //!
-//! async fn start(bot: Bot, dialogue: MyDialogue, msg: Message) -> HandlerResult {
+//! async fn start(bot: Bot, cfg: Config, msg: Message) -> HandlerResult {
 //!     todo!()
 //! }
 //! async fn help(bot: Bot, msg: Message) -> HandlerResult {
 //!     todo!()
 //! }
-//! async fn cancel(bot: Bot, dialogue: MyDialogue, msg: Message) -> HandlerResult {
-//!     todo!()
-//! }
-//! async fn invalid_state(bot: Bot, msg: Message) -> HandlerResult {
-//!     todo!()
-//! }
-//! async fn receive_full_name(bot: Bot, dialogue: MyDialogue, msg: Message) -> HandlerResult {
-//!     todo!()
-//! }
-//! async fn receive_product_selection(
+//! async fn echo(
 //!     bot: Bot,
-//!     dialogue: MyDialogue,
-//!     full_name: String, // Available from `State::ReceiveProductChoice`.
-//!     q: CallbackQuery,
+//!     text: String, // Available from `Command::Echo`.
+//!     msg: Message,
 //! ) -> HandlerResult {
+//!     todo!()
+//! }
+//! async fn invalid_input(bot: Bot, msg: Message) -> HandlerResult {
+//!     todo!()
+//! }
+//! async fn button_pressed(bot: Bot, q: CallbackQuery) -> HandlerResult {
 //!     todo!()
 //! }
 //! ```
@@ -145,9 +114,8 @@
 //!  - `bot: Bot` comes from the dispatcher (see below)
 //!  - `msg: Message` comes from [`Update::filter_message`]
 //!  - `q: CallbackQuery` comes from [`Update::filter_callback_query`]
-//!  - `dialogue: MyDialogue` comes from [`dialogue::enter`]
-//!  - `full_name: String` comes from `dptree::case![State::ReceiveProductChoice
-//!    { full_name }]`
+//!  - `cfg: Config` comes from [`DispatcherBuilder::dependencies`]
+//!  - `text: String` comes from `dptree::case![Command::Echo(text)]`
 //!
 //! Inside `main`, we plug the schema into [`Dispatcher`] like this:
 //!
@@ -155,15 +123,15 @@
 //! # #[cfg(feature = "ctrlc_handler")] {
 //! # use teloxide::Bot;
 //! # use teloxide::requests::RequesterExt;
-//! # use teloxide::dispatching::{Dispatcher, dialogue::InMemStorage};
-//! # enum State {}
+//! # use teloxide::dispatching::Dispatcher;
+//! # #[derive(Clone)] struct Config { greeting: String }
 //! # fn schema() -> teloxide::dispatching::UpdateHandler<Box<dyn std::error::Error + Send + Sync + 'static>> { teloxide::dptree::entry() }
 //! #[tokio::main]
 //! async fn main() {
 //!     let bot = Bot::from_env();
 //!
 //!     Dispatcher::builder(bot, schema())
-//!         .dependencies(dptree::deps![InMemStorage::<State>::new()])
+//!         .dependencies(dptree::deps![Config { greeting: "Hello!".to_owned() }])
 //!         .enable_ctrlc_handler()
 //!         .build()
 //!         .dispatch()
@@ -174,9 +142,8 @@
 //!
 //! In a call to [`DispatcherBuilder::dependencies`], we specify a list of
 //! additional dependencies that all handlers will receive as parameters. Here,
-//! we only specify an in-memory storage of dialogues needed for
-//! [`dialogue::enter`]. However, in production bots, you normally also pass a
-//! database connection, configuration, and other stuff.
+//! we only pass a configuration. However, in production bots, you normally also
+//! pass a database connection and other stuff.
 //!
 //! All in all, [`dptree`] can be seen as an extensible alternative to pattern
 //! matching, with support for [dependency injection (DI)] and a few other
@@ -194,7 +161,6 @@
 //!  - [Pass dependencies] to handlers
 //!  - Disable a [default Ctrl-C handling]
 //!  - Control your [default] and [error] handlers
-//!  - Use [dialogues]
 //!  - Use [`dptree`]-related functionality
 //!  - Probably more
 //!
@@ -205,16 +171,12 @@
 //! [default Ctrl-C handling]: DispatcherBuilder#method.enable_ctrlc_handler
 //! [default]: DispatcherBuilder#method.default_handler
 //! [error]: DispatcherBuilder#method.error_handler
-//! [dialogues]: dialogue
-//! [`examples/purchase.rs`]: https://github.com/teloxide/teloxide/blob/master/crates/teloxide/examples/purchase.rs
 //! [`Update::filter_message`]: crate::types::Update::filter_message
 //! [`Update::filter_callback_query`]: crate::types::Update::filter_callback_query
 //! [chain of responsibility]: https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern
 //! [dependency injection (DI)]: https://en.wikipedia.org/wiki/Dependency_injection
 //! [`examples/dispatching_features.rs`]: https://github.com/teloxide/teloxide/blob/master/crates/teloxide/examples/dispatching_features.rs
 //! [`Update`]: crate::types::Update
-
-pub mod dialogue;
 
 mod dispatcher;
 mod distribution;

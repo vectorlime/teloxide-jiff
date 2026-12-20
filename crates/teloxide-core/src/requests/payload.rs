@@ -7,7 +7,6 @@ use std::time::Duration;
 ///
 /// Also, this trait provides some additional information needed to send a
 /// request to Telegram.
-#[cfg_attr(all(any(docsrs, dep_docsrs), feature = "nightly"), doc(notable_trait))]
 pub trait Payload {
     /// The return type of a Telegram method.
     ///

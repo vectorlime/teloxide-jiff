@@ -36,23 +36,17 @@
 //!
 //! ## Cargo features
 //!
-//! - `native-tls` = use [`native-tls`] tls implementation (**enabled by
-//!   default**)
-//! - `rustls` — use [`rustls`] tls implementation
+//! - `rustls` — use [`rustls`] tls implementation (**enabled by default**)
 //! - `trace_adaptor` — enables [`Trace`] bot adaptor
 //! - `erased` — enables [`ErasedRequester`] bot adaptor
 //! - `throttle` — enables [`Throttle`] bot adaptor
 //! - `cache_me` — enables [`CacheMe`] bot adaptor
-//! - `full` — enables all features except `nightly` and tls-related
-//! - `nightly` — enables nightly-only features, currently:
-//!   - Removes some future boxing using `#![feature(type_alias_impl_trait)]`
-//!   - Used to built docs (`#![feature(doc_cfg, doc_notable_trait)]`)
+//! - `full` — enables all features except tls-related
 //!
 //! [`Trace`]: adaptors::Trace
 //! [`ErasedRequester`]: adaptors::ErasedRequester
 //! [`Throttle`]: adaptors::Throttle
 //! [`CacheMe`]: adaptors::CacheMe
-//! [`native-tls`]: https://docs.rs/native-tls
 //! [`rustls`]: https://docs.rs/rustls
 
 #![doc(
@@ -61,18 +55,6 @@
     html_favicon_url = "https://cdn.discordapp.com/attachments/224881373326999553/798598120760934410/logo.png"
 )]
 //
-// we pass "--cfg docsrs" when building docs to add `This is supported on feature="..." only.`
-//
-// To properly build docs of this crate run
-// ```console
-// $ cargo docs
-// ```
-// (docs alias is defined in `.cargo/config.toml`)
-//
-// `dep_docsrs` is used for the same purpose, but when `teloxide-core` is built as a dependency
-// (see: `teloxide`). We can't use `docsrs` as it breaks tokio compilation in this case.
-#![cfg_attr(all(any(docsrs, dep_docsrs), feature = "nightly"), feature(doc_cfg, doc_notable_trait))]
-#![cfg_attr(feature = "nightly", feature(type_alias_impl_trait))]
 #![cfg_attr(all(feature = "full", docsrs), deny(rustdoc::broken_intra_doc_links))]
 //
 // Lint levels

@@ -141,9 +141,6 @@ where
     /// upd.chat().map(|chat| chat.id)`, so updates from the same chat will be
     /// processed sequentially.
     ///
-    /// This pair nicely with dialogue system, which has state attached to
-    /// chats.
-    ///
     /// ## Examples
     ///
     /// Grouping updates by user who caused this update to happen:

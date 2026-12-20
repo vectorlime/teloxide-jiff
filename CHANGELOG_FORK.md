@@ -1,0 +1,37 @@
+# Fork changelog
+
+Changes made by `teloxide-jiff` on top of upstream teloxide. Upstream's own
+history stays in [CHANGELOG.md](CHANGELOG.md) and the per-crate changelogs.
+Releases are git tags of the form `jiff-N`.
+
+## unreleased
+
+Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
+
+### Changed
+
+- Dates in the public API are `jiff::Timestamp` instead of `chrono::DateTime<Utc>` [**BC**]
+- `Seconds::chrono_duration()` is replaced by `Seconds::signed_duration()`, which returns `jiff::SignedDuration` [**BC**]
+- The default TLS feature is `rustls` [**BC**]
+- `Cargo.lock` is refreshed; all crates are `publish = false`
+- `schemars` is a dev-dependency of `teloxide-core`, pinned to `=1.0.4`
+
+### Fixed
+
+- `UntilDate` rejects timestamps above `i64::MAX` instead of wrapping them into negative dates
+
+### Removed
+
+- `chrono` from the dependencies of all crates
+- `aquamarine` dependency (pulled the unmaintained `proc-macro-error2`); the polling diagram in the docs is now a plain code block
+- The dialogues subsystem: the `dispatching::dialogue` module (`Dialogue`, `Storage`, `InMemStorage`, `ErasedStorage`, `TraceStorage`, `RedisStorage`, `SqliteStorage`, `PostgresStorage`, `GetChatId`, `serializer::{Json, Cbor, Bincode}`), `HandlerExt::enter_dialogue`, and `Dialogue` in the prelude [**BC**]
+- Cargo features `native-tls`, `nightly`, `redis-storage`, `sqlite-storage-nativetls`, `sqlite-storage-rustls`, `postgres-storage-nativetls`, `postgres-storage-rustls`, `bincode-serializer`, `cbor-serializer` [**BC**]
+- Dependencies `sqlx`, `deadpool-redis`, `serde_cbor`, `bincode`
+- All examples of `teloxide` and `teloxide-core`, and the storage tests
+- crates.io and docs.rs metadata in the manifests and the matching README badges
+- Dev-dependency `pretty_env_logger` (pulled the unmaintained `humantime`)
+- Upstream housekeeping files: the `.github/` folder (workflows, issue and PR templates, `dependabot.yml`), `triagebot.toml`, `.devcontainer/`, `.mailmap`, `.cargo/config.toml`, `Justfile`, `RELEASE_PROCEDURE.md`, `CODE_STYLE.md`, `MIGRATION_GUIDE.md`, `DPTREE_GUIDE.md`, `crates/teloxide/README.md`, and `media/` (the multipart tests now read `Cargo.toml` instead of the images)
+
+### Added
+
+- `deny.toml` for `cargo deny` (RustSec advisories and banned crates)

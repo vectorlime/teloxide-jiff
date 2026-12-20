@@ -31,23 +31,9 @@ macro_rules! req_future {
             #[allow(unused_imports)]
             use super::{*, $i as _};
 
-            #[cfg(feature = "nightly")]
-            pub(crate) type $i<$T>
-            $(where $($wh)*)? = impl ::core::future::Future<Output = $Out>;
-
-            #[cfg(feature = "nightly")]
-            #[define_opaque($i)]
-            pub(crate) fn def<$T>($( $arg: $ArgTy ),*) -> $i<$T>
-            $(where $($wh)*)?
-            {
-                $body
-            }
-
-            #[cfg(not(feature = "nightly"))]
             pub(crate) type $i<$T>
             $(where $($wh)*)?  = ::core::pin::Pin<Box<dyn ::core::future::Future<Output = $Out> + ::core::marker::Send + 'static>>;
 
-            #[cfg(not(feature = "nightly"))]
             pub(crate) fn def<$T>($( $arg: $ArgTy ),*) -> $i<$T>
             $(where $($wh)*)?
             {

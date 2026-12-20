@@ -427,31 +427,26 @@ use serde_with::with_prefix;
 // and ChatBoostSourceGiveaway
 with_prefix!(prefix_giveaway_message_id "giveaway_");
 
-/// Converts an `i64` timestamp to a `choro::DateTime`, producing serde error
+/// Converts an `i64` timestamp to a `jiff::Timestamp`, producing serde error
 /// for invalid timestamps
-pub(crate) fn serde_timestamp<E: serde::de::Error>(
-    timestamp: i64,
-) -> Result<chrono::DateTime<chrono::Utc>, E> {
-    chrono::DateTime::from_timestamp(timestamp, 0).ok_or_else(|| E::custom("invalid timestump"))
+pub(crate) fn serde_timestamp<E: serde::de::Error>(timestamp: i64) -> Result<jiff::Timestamp, E> {
+    jiff::Timestamp::from_second(timestamp).map_err(|_| E::custom("invalid timestump"))
 }
 
 pub(crate) mod serde_opt_date_from_unix_timestamp {
-    use chrono::{DateTime, Utc};
+    use jiff::Timestamp;
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
     use crate::types::serde_timestamp;
 
-    pub(crate) fn serialize<S>(
-        this: &Option<DateTime<Utc>>,
-        serializer: S,
-    ) -> Result<S::Ok, S::Error>
+    pub(crate) fn serialize<S>(this: &Option<Timestamp>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
     {
-        this.map(|dt| dt.timestamp()).serialize(serializer)
+        this.map(|dt| dt.as_second()).serialize(serializer)
     }
 
-    pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<Option<DateTime<Utc>>, D::Error>
+    pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<Option<Timestamp>, D::Error>
     where
         D: Deserializer<'de>,
     {
@@ -463,12 +458,12 @@ pub(crate) mod serde_opt_date_from_unix_timestamp {
         #[derive(Serialize, Deserialize)]
         struct Struct {
             #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
-            date: Option<DateTime<Utc>>,
+            date: Option<Timestamp>,
         }
 
         {
             let json = r#"{"date":1}"#;
-            let expected = DateTime::from_timestamp(1, 0).unwrap();
+            let expected = Timestamp::from_second(1).unwrap();
 
             let Struct { date } = serde_json::from_str(json).unwrap();
             assert_eq!(date, Some(expected));
@@ -484,23 +479,88 @@ pub(crate) mod serde_opt_date_from_unix_timestamp {
 }
 
 pub(crate) mod serde_date_from_unix_timestamp {
-    use chrono::{DateTime, Utc};
+    use jiff::Timestamp;
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
     use crate::types::serde_timestamp;
 
-    pub(crate) fn serialize<S>(this: &DateTime<Utc>, serializer: S) -> Result<S::Ok, S::Error>
+    pub(crate) fn serialize<S>(this: &Timestamp, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
     {
-        this.timestamp().serialize(serializer)
+        this.as_second().serialize(serializer)
     }
 
-    pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<DateTime<Utc>, D::Error>
+    pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<Timestamp, D::Error>
     where
         D: Deserializer<'de>,
     {
         serde_timestamp(i64::deserialize(deserializer)?)
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use jiff::Timestamp;
+        use serde::{Deserialize, Serialize};
+
+        #[derive(Debug, PartialEq, Serialize, Deserialize)]
+        struct Struct {
+            #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
+            date: Timestamp,
+        }
+
+        #[derive(Debug, PartialEq, Serialize, Deserialize)]
+        struct OptStruct {
+            #[serde(default, with = "crate::types::serde_opt_date_from_unix_timestamp")]
+            date: Option<Timestamp>,
+        }
+
+        #[test]
+        fn same_instant_as_calendar_date() {
+            let Struct { date } = serde_json::from_str(r#"{"date":1567927221}"#).unwrap();
+            assert_eq!(date.to_string(), "2019-09-08T07:20:21Z");
+        }
+
+        #[test]
+        fn roundtrip_keeps_numbers() {
+            for json in [
+                r#"{"date":0}"#,
+                r#"{"date":1}"#,
+                r#"{"date":-1}"#,
+                r#"{"date":1567927221}"#,
+                r#"{"date":2147483647}"#,
+                r#"{"date":4294967295}"#,
+            ] {
+                let value: Struct = serde_json::from_str(json).unwrap();
+                assert_eq!(serde_json::to_string(&value).unwrap(), json);
+
+                let value: OptStruct = serde_json::from_str(json).unwrap();
+                assert_eq!(serde_json::to_string(&value).unwrap(), json);
+            }
+        }
+
+        #[test]
+        fn zero_is_unix_epoch() {
+            let Struct { date } = serde_json::from_str(r#"{"date":0}"#).unwrap();
+            assert_eq!(date, Timestamp::UNIX_EPOCH);
+
+            let OptStruct { date } = serde_json::from_str(r#"{"date":0}"#).unwrap();
+            assert_eq!(date, Some(Timestamp::UNIX_EPOCH));
+        }
+
+        #[test]
+        fn invalid_timestamp_is_an_error() {
+            for json in [
+                r#"{"date":9223372036854775807}"#,
+                r#"{"date":-9223372036854775808}"#,
+                r#"{"date":18446744073709551615}"#,
+                r#"{"date":1.5}"#,
+                r#"{"date":"1567927221"}"#,
+            ] {
+                serde_json::from_str::<Struct>(json).unwrap_err();
+                serde_json::from_str::<OptStruct>(json).unwrap_err();
+            }
+        }
     }
 }
 

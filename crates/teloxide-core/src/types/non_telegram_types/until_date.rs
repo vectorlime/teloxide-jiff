@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{de::Visitor, Deserialize, Serialize};
 
 use crate::types::serde_timestamp;
@@ -10,7 +10,7 @@ use crate::types::serde_timestamp;
 #[cfg_attr(test, schemars(with = "i64"))]
 pub enum UntilDate {
     /// The range is bound by a given date and time.
-    Date(DateTime<Utc>),
+    Date(Timestamp),
     /// There is no end date, the range is unbounded.
     Forever,
 }
@@ -43,7 +43,8 @@ impl<'de> Deserialize<'de> for UntilDate {
             where
                 E: serde::de::Error,
             {
-                self.visit_i64(v as _)
+                let timestamp = i64::try_from(v).map_err(|_| E::custom("invalid timestump"))?;
+                self.visit_i64(timestamp)
             }
         }
 
@@ -57,8 +58,33 @@ impl Serialize for UntilDate {
         S: serde::Serializer,
     {
         serializer.serialize_i64(match self {
-            UntilDate::Date(dt) => dt.timestamp(),
+            UntilDate::Date(dt) => dt.as_second(),
             UntilDate::Forever => 0,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn zero_is_forever() {
+        assert_eq!(serde_json::from_str::<UntilDate>("0").unwrap(), UntilDate::Forever);
+        assert_eq!(serde_json::to_string(&UntilDate::Forever).unwrap(), "0");
+    }
+
+    #[test]
+    fn date_roundtrip() {
+        let date = UntilDate::Date(Timestamp::from_second(1620000000).unwrap());
+        assert_eq!(serde_json::from_str::<UntilDate>("1620000000").unwrap(), date);
+        assert_eq!(serde_json::to_string(&date).unwrap(), "1620000000");
+    }
+
+    #[test]
+    fn invalid_timestamp_is_an_error() {
+        for json in ["9223372036854775807", "-9223372036854775808", "18446744073709551615"] {
+            serde_json::from_str::<UntilDate>(json).unwrap_err();
+        }
     }
 }

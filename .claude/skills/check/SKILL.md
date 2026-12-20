@@ -1,0 +1,38 @@
+---
+name: check
+description: Run the full set of checks for this fork (tests for both feature sets, chrono absence, cargo deny). Use before reporting any change as done.
+---
+
+# check
+
+Goal: 0 errors and 0 new warnings. Run from the workspace root, in this order,
+and do not stop at the first failure — collect everything.
+
+```sh
+cargo check --workspace --all-targets --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum
+cargo check --workspace --all-targets --all-features
+cargo test --workspace --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum
+cargo test --workspace --all-features
+cargo tree --workspace --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum -i chrono
+cargo tree --workspace --all-features -i chrono
+cargo deny --no-default-features --features macros,rustls,ctrlc_handler,webhooks-axum check advisories bans sources
+cargo deny --all-features check advisories bans sources
+rustup run nightly-2025-06-12 cargo fmt --all -- --check
+```
+
+Run each command as written, one per call: they are allowed without a
+permission prompt only in this exact form.
+
+How to read the results:
+
+- `cargo tree -i chrono` must print `warning: nothing to print.` Any tree means
+  `chrono` is back.
+- `cargo deny` must end with `advisories ok, bans ok, sources ok`. If an
+  advisory cannot be fixed by updating a dependency, do not add an exception to
+  `deny.toml`: report what it is and what it risks to the owner.
+- Warnings that upstream already has are listed in `CLAUDE.md` ("Known upstream
+  warnings"). Anything else is new and must be fixed, not silenced.
+- Codegen tests need `rustup toolchain install nightly-2025-06-12 --component rustfmt`.
+
+Report honestly: paste the actual `test result:` lines and the `cargo deny`
+verdicts, and say what was not run.
