@@ -194,6 +194,26 @@ affected.
 +InlineKeyboardMarkup { inline_keyboard: rows, force_reply: false }
 ```
 
+**Bot API 9.6: quizzes with multiple correct answers.**
+
+- `Poll::correct_option_id: Option<u8>` is replaced by
+  `Poll::correct_option_ids: Option<Vec<u8>>`.
+- The `correct_option_id` setter of `send_poll` is replaced by
+  `correct_option_ids`, which takes any iterator of `u8`. Telegram no longer
+  accepts the old parameter name.
+- `allows_multiple_answers(true)` may now be combined with a quiz.
+
+```diff
+ bot.send_poll(chat_id, question, options)
+     .type_(PollType::Quiz)
+-    .correct_option_id(1)
++    .correct_option_ids([1])
+     .await?;
+
+-let correct: Option<u8> = poll.correct_option_id;
++let correct: Option<u8> = poll.correct_option_ids.as_ref().and_then(|ids| ids.first().copied());
+```
+
 ### 1.6 Not published
 
 All three crates have `publish = false`.

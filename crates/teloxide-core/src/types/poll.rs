@@ -58,10 +58,10 @@ pub struct Poll {
     /// True, if the poll allows multiple answers
     pub allows_multiple_answers: bool,
 
-    /// 0-based identifier of the correct answer option. Available only for
-    /// polls in the quiz mode, which are closed, or was sent (not
+    /// Array of 0-based identifiers of the correct answer options. Available
+    /// only for polls in quiz mode which are closed or were sent (not
     /// forwarded) by the bot or to the private chat with the bot.
-    pub correct_option_id: Option<u8>,
+    pub correct_option_ids: Option<Vec<u8>>,
 
     /// Text that is shown when a user chooses an incorrect answer or taps on
     /// the lamp icon in a quiz-style poll, 0-200 characters.
@@ -151,5 +151,77 @@ mod tests {
         }
         "#;
         serde_json::from_str::<Poll>(data).unwrap();
+    }
+
+    #[test]
+    fn deserialize_quiz_with_multiple_correct_options() {
+        let data = r#"
+        {
+            "id": "5377643193141559300",
+            "question": "Which of these are prime?",
+            "options": [
+                {"text": "2", "voter_count": 3},
+                {"text": "4", "voter_count": 1},
+                {"text": "5", "voter_count": 2}
+            ],
+            "total_voter_count": 4,
+            "is_closed": true,
+            "is_anonymous": true,
+            "type": "quiz",
+            "allows_multiple_answers": true,
+            "correct_option_ids": [0, 2]
+        }
+        "#;
+        let poll = serde_json::from_str::<Poll>(data).unwrap();
+
+        assert_eq!(poll.poll_type, PollType::Quiz);
+        assert!(poll.allows_multiple_answers);
+        assert_eq!(poll.correct_option_ids, Some(vec![0, 2]));
+
+        let json = serde_json::to_value(&poll).unwrap();
+        assert_eq!(json["correct_option_ids"], serde_json::json!([0, 2]));
+        assert!(json.get("correct_option_id").is_none());
+    }
+
+    #[test]
+    fn deserialize_without_correct_options() {
+        let data = r#"
+        {
+            "id": "1",
+            "question": "?",
+            "options": [{"text": "a", "voter_count": 0}],
+            "total_voter_count": 0,
+            "is_closed": false,
+            "is_anonymous": true,
+            "type": "quiz",
+            "allows_multiple_answers": false
+        }
+        "#;
+        let poll = serde_json::from_str::<Poll>(data).unwrap();
+
+        assert_eq!(poll.correct_option_ids, None);
+    }
+
+    #[test]
+    fn send_poll_serializes_correct_option_ids() {
+        use crate::{
+            payloads::{SendPoll, SendPollSetters},
+            types::{ChatId, InputPollOption},
+        };
+
+        let payload = SendPoll::new(
+            ChatId(1),
+            "Which of these are prime?",
+            [InputPollOption::new("2"), InputPollOption::new("4"), InputPollOption::new("5")],
+        )
+        .type_(PollType::Quiz)
+        .allows_multiple_answers(true)
+        .correct_option_ids([0, 2]);
+
+        let json = serde_json::to_value(&payload).unwrap();
+        assert_eq!(json["type"], "quiz");
+        assert_eq!(json["allows_multiple_answers"], true);
+        assert_eq!(json["correct_option_ids"], serde_json::json!([0, 2]));
+        assert!(json.get("correct_option_id").is_none());
     }
 }

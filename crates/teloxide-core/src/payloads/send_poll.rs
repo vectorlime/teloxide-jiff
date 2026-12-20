@@ -38,10 +38,10 @@ impl_payload! {
             /// Poll type, “quiz” or “regular”, defaults to “regular”
             #[serde(rename = "type")]
             pub type_: PollType,
-            /// True, if the poll allows multiple answers, ignored for polls in quiz mode, defaults to False
+            /// Pass True if the poll allows multiple answers, defaults to False
             pub allows_multiple_answers: bool,
-            /// 0-based identifier of the correct answer option, required for polls in quiz mode
-            pub correct_option_id: u8,
+            /// A JSON-serialized list of monotonically increasing 0-based identifiers of the correct answer options, required for polls in quiz mode
+            pub correct_option_ids: Vec<u8> [collect],
             /// Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters with at most 2 line feeds after entities parsing
             pub explanation: String [into],
             /// Mode for parsing entities in the message text. See [formatting options] for more details.

@@ -34,6 +34,9 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 
 ### Added
 
+- Bot API 9.6, quizzes with multiple correct answers:
+  - `Poll::correct_option_ids` replaces `Poll::correct_option_id` [**BC**]
+  - the `correct_option_ids` parameter of `send_poll` replaces `correct_option_id` [**BC**]
 - Bot API 10.3, reply markup:
   - `DisabledButton` struct, `InlineKeyboardButtonKind::Disabled` variant and `InlineKeyboardButton::disabled` constructor [**BC**]
   - `force_reply` field and setter in `InlineKeyboardMarkup` and `KeyboardMarkup` [**BC**]
