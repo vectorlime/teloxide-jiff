@@ -1,5 +1,6 @@
 use crate::types::{
-    CallbackGame, CopyTextButton, LoginUrl, SwitchInlineQueryChosenChat, True, WebAppInfo,
+    CallbackGame, CopyTextButton, DisabledButton, LoginUrl, SwitchInlineQueryChosenChat, True,
+    WebAppInfo,
 };
 use serde::{Deserialize, Serialize};
 
@@ -105,6 +106,9 @@ pub enum InlineKeyboardButtonKind {
     ///
     /// [Pay button]: https://core.telegram.org/bots/api#payments
     Pay(True),
+
+    /// If set, then the button is disabled and does nothing.
+    Disabled(DisabledButton),
 }
 
 impl InlineKeyboardButton {
@@ -217,5 +221,36 @@ impl InlineKeyboardButton {
         T: Into<String>,
     {
         Self::new(text, InlineKeyboardButtonKind::Pay(True))
+    }
+
+    /// Constructor for `InlineKeyboardButton` with [`Disabled`] kind.
+    ///
+    /// [`Disabled`]: InlineKeyboardButtonKind::Disabled
+    pub fn disabled<T>(text: T) -> Self
+    where
+        T: Into<String>,
+    {
+        Self::new(text, InlineKeyboardButtonKind::Disabled(DisabledButton {}))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn deserialize_disabled() {
+        let json = r#"{"text":"Sold out","disabled":{}}"#;
+        let button: InlineKeyboardButton = serde_json::from_str(json).unwrap();
+
+        assert_eq!(button, InlineKeyboardButton::disabled("Sold out"));
+        assert_eq!(button.kind, InlineKeyboardButtonKind::Disabled(DisabledButton {}));
+    }
+
+    #[test]
+    fn serialize_disabled() {
+        let json = serde_json::to_string(&InlineKeyboardButton::disabled("Sold out")).unwrap();
+
+        assert_eq!(json, r#"{"text":"Sold out","disabled":{}}"#);
     }
 }

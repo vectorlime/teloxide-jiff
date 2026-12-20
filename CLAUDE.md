@@ -102,6 +102,16 @@ upstream's `codegen::schema_check::rust_types_check_tests` fail.
 - `CONTRIBUTING.md` — upstream's guide, including how Bot API methods and types
   are added ("Making a TBA update", "Adding a new TBA method"). It still
   mentions things the fork deleted (`CODE_STYLE.md`, `Justfile`, DevPod, the
-  `nightly` feature, `@teloxidebot`); ignore those parts.
+  `nightly` feature, `@teloxidebot`); ignore those parts. In the parts that
+  still apply, read it with these corrections:
+  - examples use `chrono` (`DateTime<Utc>`); the fork uses `jiff`;
+  - `cargo test --features "full nightly"` and `just test` do not work here;
+    use the commands from "Checks";
+  - `MIGRATION_GUIDE.md` is `MIGRATION.md` here, and the fork's changes go to
+    `CHANGELOG_FORK.md`, not to upstream changelogs;
+  - the schema is `crates/teloxide-core/schema.ron`, not
+    `crates/teloxide-core/src/schema.ron`;
+  - "Step 9" of "Making a TBA update" is not needed: `teloxide` always depends
+    on `teloxide-core` and `teloxide-macros` by path.
 - `README.md` — the fork's notice (differences, base commit, how to depend on
   a tag) is at the very top; upstream's README follows.

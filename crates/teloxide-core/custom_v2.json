@@ -15884,6 +15884,14 @@
           "type_info": {
             "type": "bool"
           }
+        },
+        {
+          "name": "force_reply",
+          "description": "*Optional*. Pass *True* if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#replykeyboardmarkup"
@@ -16184,6 +16192,14 @@
               }
             }
           }
+        },
+        {
+          "name": "force_reply",
+          "description": "*Optional*. Pass *True* if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'. The value of the field can't be changed when the inline keyboard is edited.",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#inlinekeyboardmarkup"
@@ -16289,6 +16305,15 @@
           "required": false,
           "type_info": {
             "type": "bool"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": "*Optional*. If set, then the button is disabled and does nothing",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "DisabledButton"
           }
         }
       ],
@@ -16404,6 +16429,12 @@
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#copytextbutton"
+    },
+    {
+      "name": "DisabledButton",
+      "description": "This object represents a disabled button which does nothing. Currently holds no information.",
+      "type": "unknown",
+      "documentation_link": "https://core.telegram.org/bots/api#disabledbutton"
     },
     {
       "name": "CallbackQuery",

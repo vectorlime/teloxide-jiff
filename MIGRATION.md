@@ -177,7 +177,24 @@ storage and pass it to handlers with `DispatcherBuilder::dependencies`. Code
 that does not mention `Dialogue`, `enter_dialogue` or a `*Storage` type is not
 affected.
 
-### 1.5 Not published
+### 1.5 New Bot API (beyond upstream)
+
+**Bot API 10.3: disabled buttons and `force_reply`.**
+
+- `InlineKeyboardButtonKind` has a new variant `Disabled(DisabledButton)`. An
+  exhaustive `match` on the enum needs a new arm. Create such a button with
+  `InlineKeyboardButton::disabled("text")`.
+- `InlineKeyboardMarkup` and `KeyboardMarkup` have a new field
+  `force_reply: bool`. Code that builds them with a struct literal must add
+  it; `InlineKeyboardMarkup::new`, `KeyboardMarkup::new`, `default()` and the
+  builder methods are unaffected. Set it with `.force_reply()`.
+
+```diff
+-InlineKeyboardMarkup { inline_keyboard: rows }
++InlineKeyboardMarkup { inline_keyboard: rows, force_reply: false }
+```
+
+### 1.6 Not published
 
 All three crates have `publish = false`.
 

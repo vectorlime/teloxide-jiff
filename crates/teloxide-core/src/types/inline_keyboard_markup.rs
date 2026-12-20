@@ -20,6 +20,12 @@ pub struct InlineKeyboardMarkup {
     ///
     /// [`InlineKeyboardButton`]: crate::types::InlineKeyboardButton
     pub inline_keyboard: Vec<Vec<InlineKeyboardButton>>,
+
+    /// Pass `true` if the reply interface must be shown to the user, as if
+    /// they had manually selected the bot's message and tapped 'Reply'. The
+    /// value of the field can't be changed when the inline keyboard is edited.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub force_reply: bool,
 }
 
 /// Build `InlineKeyboardMarkup`.
@@ -44,6 +50,7 @@ impl InlineKeyboardMarkup {
                 .map(<_>::into_iter)
                 .map(<_>::collect)
                 .collect(),
+            force_reply: false,
         }
     }
 
@@ -72,6 +79,14 @@ impl InlineKeyboardMarkup {
         };
         self
     }
+
+    /// Sets [`force_reply`] to `true`.
+    ///
+    /// [`force_reply`]: InlineKeyboardMarkup::force_reply
+    #[must_use]
+    pub fn force_reply(self) -> Self {
+        Self { force_reply: true, ..self }
+    }
 }
 
 #[cfg(test)]
@@ -90,7 +105,10 @@ mod tests {
         let markup =
             InlineKeyboardMarkup::default().append_row(vec![button1.clone(), button2.clone()]);
 
-        let expected = InlineKeyboardMarkup { inline_keyboard: vec![vec![button1, button2]] };
+        let expected = InlineKeyboardMarkup {
+            inline_keyboard: vec![vec![button1, button2]],
+            force_reply: false,
+        };
 
         assert_eq!(markup, expected);
     }
@@ -104,7 +122,10 @@ mod tests {
             .append_row(vec![button1.clone()])
             .append_to_row(0, button2.clone());
 
-        let expected = InlineKeyboardMarkup { inline_keyboard: vec![vec![button1, button2]] };
+        let expected = InlineKeyboardMarkup {
+            inline_keyboard: vec![vec![button1, button2]],
+            force_reply: false,
+        };
 
         assert_eq!(markup, expected);
     }
@@ -118,8 +139,30 @@ mod tests {
             .append_row(vec![button1.clone()])
             .append_to_row(1, button2.clone());
 
-        let expected = InlineKeyboardMarkup { inline_keyboard: vec![vec![button1], vec![button2]] };
+        let expected = InlineKeyboardMarkup {
+            inline_keyboard: vec![vec![button1], vec![button2]],
+            force_reply: false,
+        };
 
         assert_eq!(markup, expected);
+    }
+
+    #[test]
+    fn force_reply() {
+        let button = InlineKeyboardButton::url("text".to_string(), url(1));
+        let markup = InlineKeyboardMarkup::default().append_row(vec![button]).force_reply();
+
+        let json = r#"{"inline_keyboard":[[{"text":"text","url":"https://example.com/1"}]],"force_reply":true}"#;
+        assert_eq!(serde_json::to_string(&markup).unwrap(), json);
+        assert_eq!(serde_json::from_str::<InlineKeyboardMarkup>(json).unwrap(), markup);
+    }
+
+    #[test]
+    fn force_reply_is_optional() {
+        let json = r#"{"inline_keyboard":[]}"#;
+        let markup: InlineKeyboardMarkup = serde_json::from_str(json).unwrap();
+
+        assert!(!markup.force_reply);
+        assert_eq!(serde_json::to_string(&markup).unwrap(), json);
     }
 }
