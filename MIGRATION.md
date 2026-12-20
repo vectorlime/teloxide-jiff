@@ -130,6 +130,8 @@ Behaviour differences to be aware of:
   a fractional part.
 - `UntilDate` still maps `0` to `UntilDate::Forever`, and a `Message` with
   `date == 0` still deserializes as `MaybeInaccessibleMessage::Inaccessible`.
+- An `until_date` above `i64::MAX` is now a deserialization error. Upstream
+  wrapped such a value into a negative date.
 
 ### 1.2 `Seconds::chrono_duration()` → `Seconds::signed_duration()`
 

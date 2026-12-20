@@ -6,6 +6,8 @@ Releases are git tags of the form `jiff-N`.
 
 ## unreleased
 
+## jiff-1 - 2026-12-21
+
 Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 
 ### Changed
