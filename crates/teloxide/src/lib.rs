@@ -114,11 +114,6 @@
 // [2]: https://github.com/rust-lang/rustfmt/issues/4787
 // [3]: https://github.com/rust-lang/rust/issues/82768#issuecomment-803935643
 #![cfg_attr(feature = "full", cfg_attr(feature = "full", doc = include_str!("features.md")))]
-// https://github.com/teloxide/teloxide/raw/master/media/teloxide-logo.svg doesn't work in html_logo_url, I don't know why.
-#![doc(
-    html_logo_url = "https://github.com/teloxide/teloxide/raw/master/media/teloxide-logo.png",
-    html_favicon_url = "https://github.com/teloxide/teloxide/raw/master/teloxide-logo.png"
-)]
 // To properly build docs of this crate run
 // ```console
 // $ cargo docs --open

@@ -11,7 +11,7 @@
 </div>
 
 ```toml
-teloxide-core = "0.13.0"
+teloxide-core = { git = "https://github.com/vectorlime/teloxide-jiff", tag = "jiff-1" }
 ```
 _Compiler support: requires rustc 1.85+_.
 

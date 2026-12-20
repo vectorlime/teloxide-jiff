@@ -14,6 +14,7 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 - `Seconds::chrono_duration()` is replaced by `Seconds::signed_duration()`, which returns `jiff::SignedDuration` [**BC**]
 - The default TLS feature is `rustls` [**BC**]
 - `Cargo.lock` is refreshed; all crates are `publish = false`
+- `repository` in the manifests points to the fork; dependency lines in the READMEs point to the fork
 - `schemars` is a dev-dependency of `teloxide-core`, pinned to `=1.0.4`
 
 ### Fixed
@@ -30,7 +31,7 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 - All examples of `teloxide` and `teloxide-core`, and the storage tests
 - crates.io and docs.rs metadata in the manifests and the matching README badges
 - Dev-dependency `pretty_env_logger` (pulled the unmaintained `humantime`)
-- Upstream's logo and links to upstream's support chat, issues and discussions from the READMEs
+- Upstream's logo and links to upstream's support chat, issues and discussions from the READMEs and the generated docs; the README sections "Testing", "Community bots" and "Contributing"; the non-API parts of `CONTRIBUTING.md`
 - Upstream housekeeping files: the `.github/` folder (workflows, issue and PR templates, `dependabot.yml`), `triagebot.toml`, `.devcontainer/`, `.mailmap`, `.cargo/config.toml`, `Justfile`, `RELEASE_PROCEDURE.md`, `CODE_STYLE.md`, `MIGRATION_GUIDE.md`, `DPTREE_GUIDE.md`, `crates/teloxide/README.md`, and `media/` (the multipart tests now read `Cargo.toml` instead of the images)
 
 ### Added

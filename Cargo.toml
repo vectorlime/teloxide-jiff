@@ -9,5 +9,4 @@ rust-version = "1.85"
 edition = "2021"
 
 license = "MIT"
-homepage = "https://github.com/teloxide/teloxide"
-repository = "https://github.com/teloxide/teloxide"
+repository = "https://github.com/vectorlime/teloxide-jiff"

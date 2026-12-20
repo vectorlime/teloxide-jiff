@@ -5,7 +5,7 @@
 //! asynchronous and built using [`tokio`].
 //!
 //!```toml
-//! teloxide-core = "0.13.0"
+//! teloxide-core = { git = "https://github.com/vectorlime/teloxide-jiff", tag = "jiff-1" }
 //! ```
 //! _Compiler support: requires rustc 1.85+_.
 //!
@@ -49,11 +49,6 @@
 //! [`CacheMe`]: adaptors::CacheMe
 //! [`rustls`]: https://docs.rs/rustls
 
-#![doc(
-    // FIXME(waffle): use github
-    html_logo_url = "https://cdn.discordapp.com/attachments/224881373326999553/798598120760934410/logo.png",
-    html_favicon_url = "https://cdn.discordapp.com/attachments/224881373326999553/798598120760934410/logo.png"
-)]
 //
 #![cfg_attr(all(feature = "full", docsrs), deny(rustdoc::broken_intra_doc_links))]
 //

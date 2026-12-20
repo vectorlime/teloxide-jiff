@@ -78,8 +78,9 @@ commands must print `warning: nothing to print.`
 Codegen tests call `rustup run nightly-2025-06-12 rustfmt`; that toolchain must
 be installed. Everything else builds on stable.
 
-Known upstream warnings (not ours, leave them): `package.homepage` is redundant
-(three manifests).
+There are no known warnings: every warning in the output of these commands is
+new and must be fixed, not silenced. (`cargo deny` prints its own notes about
+`vecrem`; see the `check` skill.)
 
 `schemars` is a dev-dependency of `teloxide-core` pinned to `=1.0.4`: with 1.1+
 upstream's `codegen::schema_check::rust_types_check_tests` fail.
@@ -99,19 +100,8 @@ upstream's `codegen::schema_check::rust_types_check_tests` fail.
   with every breaking change.
 - `CHANGELOG_FORK.md` — the fork's changelog. Upstream changelogs are left
   untouched.
-- `CONTRIBUTING.md` — upstream's guide, including how Bot API methods and types
-  are added ("Making a TBA update", "Adding a new TBA method"). It still
-  mentions things the fork deleted (`CODE_STYLE.md`, `Justfile`, DevPod, the
-  `nightly` feature, `@teloxidebot`); ignore those parts. In the parts that
-  still apply, read it with these corrections:
-  - examples use `chrono` (`DateTime<Utc>`); the fork uses `jiff`;
-  - `cargo test --features "full nightly"` and `just test` do not work here;
-    use the commands from "Checks";
-  - `MIGRATION_GUIDE.md` is `MIGRATION.md` here, and the fork's changes go to
-    `CHANGELOG_FORK.md`, not to upstream changelogs;
-  - the schema is `crates/teloxide-core/schema.ron`, not
-    `crates/teloxide-core/src/schema.ron`;
-  - "Step 9" of "Making a TBA update" is not needed: `teloxide` always depends
-    on `teloxide-core` and `teloxide-macros` by path.
+- `CONTRIBUTING.md` — the part of upstream's guide about implementing a Bot
+  API update ("Making a TBA update", "Adding a new TBA method"), with the
+  fork's differences listed at the top.
 - `README.md` — the fork's notice (differences, base commit, how to depend on
   a tag) is at the very top; upstream's README follows.

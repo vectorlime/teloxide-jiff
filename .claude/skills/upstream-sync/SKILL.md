@@ -59,9 +59,15 @@ without the owner's confirmation.
 - **`rust-toolchain.toml`** — stays on `stable`. If upstream bumps its nightly,
   update the toolchain name in `crates/teloxide-core/src/codegen.rs` (upstream
   does it), in `CLAUDE.md` and the `check` skill.
-- **`README.md`** — the fork's notice stays at the very top. The docs.rs,
-  crates.io, CI and DevPod badges, the nightly setup lines, the dialogues
-  section and links to local examples stay removed.
+- **`README.md`** — the fork's notice stays at the very top. The logo, the
+  docs.rs, crates.io, CI, DevPod and support chat badges, the nightly setup
+  lines, the sections "Dialogues management", "Testing", "Community bots" and
+  "Contributing", the question about where to ask questions and links to
+  local examples stay removed; the dependency lines point to the fork.
+- **`CONTRIBUTING.md`** — only the Bot API part is kept, with the fork's
+  header. Take upstream's changes to that part, drop the rest.
+- **Manifests** — `repository` points to the fork and there is no `homepage`.
+- **`lib.rs` of both crates** — the `html_logo_url` attributes stay removed.
 
 ## After the merge: places where upstream re-introduces chrono
 

@@ -85,15 +85,9 @@ $ rustup override set stable
  5. Run `cargo new my_bot`, enter the directory and put these lines into your `Cargo.toml`:
 ```toml
 [dependencies]
-teloxide = { version = "0.17.0", features = ["macros"] }
+teloxide = { git = "https://github.com/vectorlime/teloxide-jiff", tag = "jiff-1", features = ["macros"] }
 log = "0.4"
 tokio = { version =  "1.39", features = ["rt-multi-thread", "macros"] }
-```
-
-_Note: if there is functionality in master that is not released yet, you can pull the Git repository as follows:_
-
-```toml
-teloxide = { git = "https://github.com/teloxide/teloxide.git", features = ["macros"] }
 ```
 
 ## API overview
@@ -179,12 +173,6 @@ async fn answer(bot: Bot, msg: Message, cmd: Command) -> ResponseResult<()> {
     <img src="https://github.com/teloxide/teloxide/blob/master/media/command.gif?raw=true" width="420" />
 </div>
 
-## Testing
-
-The community has made a crate called [`teloxide_tests`](https://github.com/LasterAlex/teloxide_tests) for testing `teloxide` bots.
-
-[See some testing examples >>](https://github.com/LasterAlex/teloxide_tests/tree/master/examples)
-
 ## Tutorials
 
  - [_`dptree` starter guide with teloxide_](https://github.com/teloxide/teloxide/blob/master/DPTREE_GUIDE.md)
@@ -207,29 +195,3 @@ A: Check out [@TheAwiteb]'s [WebApp `teloxide` example].
 
 [@TheAwiteb]: https://github.com/TheAwiteb
 [WebApp `teloxide` example]: https://gist.github.com/TheAwiteb/8d809b34b619b01e64453bb31dbd8bf4
-
-## Community bots
-
-Feel free to propose your own bot to our collection!
-
- - [`raine/tgreddit`](https://github.com/raine/tgreddit) — A bot that sends the top posts of your favorite subreddits to Telegram.
- - [`magnickolas/remindee-bot`](https://github.com/magnickolas/remindee-bot) — Telegram bot for managing reminders.
- - [`WaffleLapkin/crate_upd_bot`](https://github.com/WaffleLapkin/crate_upd_bot) — A bot that notifies about crate updates.
- - [`mattrighetti/GroupActivityBot`](https://github.com/mattrighetti/group-activity-bot-rs) — Telegram bot that keeps track of user activity in groups.
- - [`alenpaul2001/AurSearchBot`](https://gitlab.com/alenpaul2001/aursearchbot) — Telegram bot for searching in Arch User Repository (AUR).
- - [`ArtHome12/vzmuinebot`](https://github.com/ArtHome12/vzmuinebot) — Telegram bot for food menu navigate.
- - [`studiedlist/EddieBot`](https://gitlab.com/studiedlist/eddie-bot) — Chatting bot with several entertainment features.
- - [`modos189/tg_blackbox_bot`](https://gitlab.com/modos189/tg_blackbox_bot) — Anonymous feedback for your Telegram project.
- - [`0xNima/spacecraft`](https://github.com/0xNima/spacecraft) — Yet another telegram bot to downloading Twitter spaces.
- - [`0xNima/Twideo`](https://github.com/0xNima/Twideo) — Simple Telegram Bot for downloading videos from Twitter via their links.
- - [`mattrighetti/libgen-bot-rs`](https://github.com/mattrighetti/libgen-bot-rs) — Telegram bot to interface with libgen.
- - [`zamazan4ik/npaperbot-telegram`](https://github.com/zamazan4ik/npaperbot-telegram) — Telegram bot for searching via C++ proposals.
- - [`studentenherz/dlebot`](https://github.com/studentenherz/dlebot) — A bot to query definitions of words from the Spanish Language Dictionary.
- - [`fr0staman/fr0staman_bot`](https://github.com/fr0staman/fr0staman_bot) — Feature rich Telegram game-like bot with pigs 🐽.
- - [`franciscofigueira/transferBot`](https://github.com/franciscofigueira/transferBot) — Telegram bot that notifies of crypto token transfers.
-
-See [2500+ other public repositories using `teloxide` >>](https://github.com/teloxide/teloxide/network/dependents)
-
-## Contributing
-
-See [`CONRIBUTING.md`](CONTRIBUTING.md).

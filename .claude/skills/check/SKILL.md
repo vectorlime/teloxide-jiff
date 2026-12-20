@@ -34,8 +34,8 @@ How to read the results:
   `deny.toml`: do not add it yourself, report it to the owner. If an
   advisory cannot be fixed by updating a dependency, do not add an exception to
   `deny.toml`: report what it is and what it risks to the owner.
-- Warnings that upstream already has are listed in `CLAUDE.md` ("Known upstream
-  warnings"). Anything else is new and must be fixed, not silenced.
+- There are no known compiler or cargo warnings. Any warning is new and must be
+  fixed, not silenced.
 - Codegen tests need `rustup toolchain install nightly-2025-06-12 --component rustfmt`.
 
 Report honestly: paste the actual `test result:` lines and the `cargo deny`

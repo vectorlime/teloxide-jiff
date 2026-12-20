@@ -1,126 +1,22 @@
-# Contributing
+# Adding Bot API versions, methods and types
 
-> [!NOTE]
->
-> These contributing instructions might not be fully up-to-date or complete.
-> However, they should be a good starting point.
->
-> If you find inaccuracies/missing things, please expand this or contact us.
+This is the part of upstream teloxide's contributing guide that explains how a
+Bot API update is implemented: `schema.ron`, the code generator and the places
+that are edited by hand. The rest of upstream's guide (pull requests, review
+bot, code style) does not apply to this fork and was removed.
 
-## Reporting bugs, questions, feature requests and adding new features
+Differences in this fork:
 
-To report a bug or suggest new functionality, go to the [issues](https://github.com/teloxide/teloxide/issues). Try to make MRE (**M**inimal **R**eproducible **E**xample) and specify your `teloxide` version to let others help you.
+- Run the generator with `cargo test -p teloxide-core --all-features`; there
+  is no `nightly` feature and no `just`.
+- `crates/teloxide-core/custom_v2.json` is not regenerated with `tba-parser`:
+  new objects and methods are added to it by hand.
+- Breaking changes go to `MIGRATION.md`, additions to `CHANGELOG_FORK.md`.
+- Dates are `jiff::Timestamp`, not `chrono::DateTime<Utc>`.
 
-If you want to ask a question, you can either
-- open a new [GitHub discussion](https://github.com/teloxide/teloxide/discussions), or
-- write to our Telegram group ([ENG](https://t.me/teloxide), [RU](https://t.me/teloxide_ru)).
+See also the `add-api` skill in `.claude/skills/add-api/SKILL.md`.
 
-If you want to contribute a new feature or a TBA update, you should contact other developers in the [teloxide_dev](https://t.me/teloxide_dev) chat, or in the github issues. What you want to do may already be in the works, or we may not want to support your feature in the future. 
-
-## Code
-
-### Style guide
-
-Before writing code, please read [our code style](./CODE_STYLE.md).
-
-### Git
-
-To change the source code, you need a local copy of it. Fork the `master` branch of this repository via GitHub and clone your fork locally.
-
-When working on a new thing, create a new branch with `git switch -c my-branch-name` (or other commands that work with branches). This way, it will be easier to manage when you want to do other things.
-
-When your changes are ready, you can open a new GitHub pull request.
-
-### Pull Requests
-
-If your pull request fixes/resolves an existing [GitHub issue], please specify so in the PR description. For example:
-
-> Fixes #991.
-
-You can learn more about [using keywords in issues and pull requests] in the GitHub documentation.
-
-If your pull request suggests new functionality or new changes, please explain your point of view and all the necessary details (pros, cons, why you chose the design you chose, your use cases, etc.)
-
-In general, try to make PR title/description as clear as possible, as they are the primary ways of communicating your intent to the reviewer.
-
-If your PR introduces breaking changes, mark them with `[**BC**]` in the changelog and update [MIGRATION_GUIDE.md](MIGRATION_GUIDE.md).
-
-[GitHub issue]: https://github.com/teloxide/teloxide/issues
-[using keywords in issues and pull requests]: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests
-
-### Merge conflicts
-
-If your branch has conflicts with master, please resolve them by doing something like this:
-
-```shell
-# Temporary switch to master branch
-git switch master
-
-# Pull changes from the upstream.
-# You may need to use something different from "origin",
-# depending on how you setup your remotes.
-git pull origin master
-
-# Switch back to your feature branch
-git switch -
-
-# Move your changes on top of changes in master branch.
-git rebase master
-
-# Here you'll need to resolve the conflicts,
-# git commands will print some guidance.
-
-# Once conflicts are resolved,
-# forcefully push the changes to your fork
-git push --force-with-lease
-```
-
-### Developing with DevPod
-
-If you want, you can develop `teloxide` inside a DevPod container. You can read more about DevPod [here](https://devpod.sh/docs/what-is-devpod).
-
-Option 1:
-
-```shell
-git clone <your-fork> teloxide
-cd teloxide
-devpod up .
-```
-
-Option 2:
-
-```shell
-devpod up https://github.com/teloxide/teloxide
-```
-
-### Testing
-
-When you open a PR, it will be tested in the CI. We recommend you test the PR before opening it:
-
-```shell
-just ci
-```
-
-Or manually, if you don't have `just` tool:
-
-```shell
-# Formatting (use `-- --check` if you only want to check)
-cargo fmt --all
-
-# Run linter (compiles code too)
-cargo clippy --all-targets --features "full nightly"
-
-# Running tests
-cargo test --features "full nightly"
-
-# Documentation (use --open if you want to open it in a browser)
-# (note the -s, `docs` is an alias to pass some additional flags to `rustdoc`)
-cargo docs
-```
-
-### Making a TBA update
-
-Once again, if you want to make a major update, like a TBA update, you need to contact other developers to not waste your and other developers time!
+## Making a TBA update
 
 #### Step 1:
 
@@ -294,7 +190,7 @@ pub enum StickerKind {
 ```diff
 #[serde(with = "crate::types::serde_date_from_unix_timestamp")]
 +#[cfg_attr(test, schemars(with = "i64"))]
-pub add_date: DateTime<Utc>,
+pub add_date: Timestamp,
 ```
 
 #### Step 3:
@@ -311,7 +207,7 @@ If some new things broke too much, or are complex in general, they should be tes
 
 #### Step 6:
 
-You need to update the check schema. It is located in `teloxide-core/custom_v2.json`. To obtain it, you need to clone the repository https://github.com/teloxide/tba-parser and generate a new schema. Follow the repository README to get the schema and copy the `schema/custom_v2.json` to `teloxide-core/custom_v2.json`, then run the tests!
+You need to update the check schema. It is located in `teloxide-core/custom_v2.json`. In this fork the new objects, fields and methods are added to it by hand, in the same format as the existing ones; then run the tests!
 
 #### Step 7:
 
@@ -321,7 +217,7 @@ Finally, update all of the docs! Beware: TBA can be a little secretive about wha
 
 Bump the supported TBA version where needed. For how to do that look at [Bumping supported TBA version](#bumping-supported-tba-version) section.
 
-If there were breaking changes, you should also write them in `MIGRATION_GUIDE.md`!
+If there were breaking changes, you should also write them in `MIGRATION.md`!
 
 #### Step 9:
 
@@ -409,7 +305,7 @@ That's the basics, for more info about .ron file look at the other methods or as
 
 #### Step 2:
 
-Run `cargo test --features "full nightly"` or `just test`. This will trigger the codegen scripts, and .ron will be converted to code!
+Run `cargo test -p teloxide-core --all-features`. This will trigger the codegen scripts, and .ron will be converted to code!
 
 #### Step 3:
 
@@ -543,7 +439,7 @@ After that run the tests again, it should be all done!
 
 2. Same as the 1st point, if the method requires "this or that", you probably should make two methods. The example is `sendGift` and `sendGiftChat`.
 
-3. Sometimes you will encounter situation when it's impossible to write something in `schema.ron`. It may be some doc comment that renders incorrectly or some type (like `Option<DateTime<Utc>>`) impossible to write. In such cases you can workaround it with `crates/teloxide-core/src/codegen/patch.rs` file.
+3. Sometimes you will encounter situation when it's impossible to write something in `schema.ron`. It may be some doc comment that renders incorrectly or some type (like `Option<Timestamp>`) impossible to write. In such cases you can workaround it with `crates/teloxide-core/src/codegen/patch.rs` file.
 
 4. In very rare cases, autogenerated files in `crates/teloxide-core/src/payloads/*` may have errors related to deriving impls for the `PartialEq`, `Eq`, or `Hash` traits. In such cases, remove them manually and add the payload as an exception to `codegen_payloads()` in `crates/teloxide-core/src/payloads/codegen.rs`.
 
@@ -555,29 +451,3 @@ After that run the tests again, it should be all done!
 This command will restore the listed files to your current git branch and delete all the new files in the `payloads/` dict.
 
 2. Some methods require special attention, if you find that, please make sure to add it to this guide as an exception!
-
-## @teloxidebot
-
-`teloxide` uses @teloxidebot as a helper to manage PRs and issues. It is based on triagebot used by rustc developers, which docs can be found [here](https://forge.rust-lang.org/triagebot/index.html).
-
-We will describe here a few most used @teloxidebot's features, but we still recommend you to read the docs.
-
-### PR status tracking
-
-`teloxide` uses `S-*` labels (mainly https://github.com/teloxide/teloxide/labels/S-waiting-on-author and https://github.com/teloxide/teloxide/labels/S-waiting-on-review) to track the status of pull requests.
-
-You can change the status with `@teloxidebot review` and `@teloxidebot ready` (sets the status to https://github.com/teloxide/teloxide/labels/S-waiting-on-review) or `@teloxidebot author` (sets the status to https://github.com/teloxide/teloxide/labels/S-waiting-on-author).
-
-Requesting a review from PR's assignee via GitHub UI will also change the status of the PR to waiting on review. Similarly, submitting a review that requests changes will change the status of the PR to waiting on author.
-
-There is also https://github.com/teloxide/teloxide/labels/S-blocked, which can be set with `@teloxidebot blocked`.
-
-Please note that your PR won't be reviewed unless it's waiting for review :)
-
-### Labels
-
-Normally, GitHub only allows privileged users to change labels. @teloxidebot allows anyone to add or remove certain [labels](https://github.com/teloxide/teloxide/labels/) with `@teloxidebot label +additional_label -removed_label`. See more in the [documentation](https://forge.rust-lang.org/triagebot/index.html).
-
-### PR assignment
-
-When a PR is created, @teloxidebot will automatically assign one of the maintainers to it. If you want to override this assignment, use `r? @ReviewerUsername`.
