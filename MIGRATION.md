@@ -229,10 +229,15 @@ affected.
 
 **Bot API 10.1–10.5: Rich Messages (in progress).**
 
-New types only, no action needed: `RichText`, `RichTextKind`, the 27
-`RichText*` structs, `RichMessageButton`, `RichMessageButtonKind` and
-`RichMessageButtonStyle`. Nothing uses them yet; the message blocks and the
-methods come in the next steps.
+- New types, no action needed: `RichText`, `RichTextKind`, the 27 `RichText*`
+  structs, `RichMessageButton`, `RichMessageButtonKind`,
+  `RichMessageButtonStyle`, `RichMessage`, `RichBlock`, the 24 `RichBlock*`
+  structs and their helper types.
+- `MediaKind` has a new variant `RichMessage(MediaRichMessage)`. An exhaustive
+  `match` on `MediaKind` needs a new arm. Read the content with
+  `msg.rich_message()`; in a dispatcher use `Message::filter_rich_message()`.
+  A rich message has no `text`, so `msg.text()` returns `None` for it.
+- Sending rich messages comes in the next step.
 
 ### 1.6 Not published
 

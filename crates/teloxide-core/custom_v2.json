@@ -11722,6 +11722,15 @@
           }
         },
         {
+          "name": "rich_message",
+          "description": "*Optional*. Message is a rich formatted message",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichMessage"
+          }
+        },
+        {
           "name": "checklist",
           "description": "*Optional*. Message is a checklist",
           "required": false,
@@ -27475,6 +27484,1221 @@
         }
       ],
       "documentation_link": "https://core.telegram.org/bots/api#richmessagebutton"
+    },
+    {
+      "name": "RichMessage",
+      "description": "Rich formatted message.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "blocks",
+          "description": "Content of the message",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichBlock"
+            }
+          }
+        },
+        {
+          "name": "is_rtl",
+          "description": "*Optional*. True, if the rich message must be shown right-to-left",
+          "required": false,
+          "type_info": {
+            "type": "bool"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richmessage"
+    },
+    {
+      "name": "RichBlockCaption",
+      "description": "Caption of a rich formatted block.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "text",
+          "description": "Block caption",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "credit",
+          "description": "*Optional*. Block credit which corresponds to the HTML tag <cite>",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockcaption"
+    },
+    {
+      "name": "RichBlockTableCell",
+      "description": "Cell in a table.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "text",
+          "description": "*Optional*. Text in the cell. If omitted, then the cell is invisible.",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "is_header",
+          "description": "*Optional*. True, if the cell is a header cell",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "colspan",
+          "description": "*Optional*. The number of columns the cell spans if it is bigger than 1",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "rowspan",
+          "description": "*Optional*. The number of rows the cell spans if it is bigger than 1",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "align",
+          "description": "Horizontal cell content alignment. Currently, must be one of “left”, “center”, or “right”.",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": [
+              "left",
+              "center",
+              "right"
+            ]
+          }
+        },
+        {
+          "name": "valign",
+          "description": "Vertical cell content alignment. Currently, must be one of “top”, “middle”, or “bottom”.",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": [
+              "top",
+              "middle",
+              "bottom"
+            ]
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblocktablecell"
+    },
+    {
+      "name": "RichBlockListItem",
+      "description": "An item of a list.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "label",
+          "description": "Label of the item",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "blocks",
+          "description": "The content of the item",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichBlock"
+            }
+          }
+        },
+        {
+          "name": "has_checkbox",
+          "description": "*Optional*. True, if the item has a checkbox",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "is_checked",
+          "description": "*Optional*. True, if the item has a checked checkbox",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "value",
+          "description": "*Optional*. For ordered lists, the numeric value of the item label",
+          "required": false,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "type",
+          "description": "*Optional*. For ordered lists, the type of the item label; must be one of “a” for lowercase letters, “A” for uppercase letters, “i” for lowercase Roman numerals, “I” for uppercase Roman numerals, or “1” for decimal numbers",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": [
+              "a",
+              "A",
+              "i",
+              "I",
+              "1"
+            ]
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblocklistitem"
+    },
+    {
+      "name": "RichBlock",
+      "description": "This object represents a block in a rich formatted message. Currently, it can be any of the following types\n\n* [RichBlockParagraph](https://core.telegram.org/bots/api#richblockparagraph)\n* [RichBlockSectionHeading](https://core.telegram.org/bots/api#richblocksectionheading)\n* [RichBlockPreformatted](https://core.telegram.org/bots/api#richblockpreformatted)\n* [RichBlockFooter](https://core.telegram.org/bots/api#richblockfooter)\n* [RichBlockDivider](https://core.telegram.org/bots/api#richblockdivider)\n* [RichBlockMathematicalExpression](https://core.telegram.org/bots/api#richblockmathematicalexpression)\n* [RichBlockAnchor](https://core.telegram.org/bots/api#richblockanchor)\n* [RichBlockList](https://core.telegram.org/bots/api#richblocklist)\n* [RichBlockBlockQuotation](https://core.telegram.org/bots/api#richblockblockquotation)\n* [RichBlockExpandableBlockQuotation](https://core.telegram.org/bots/api#richblockexpandableblockquotation)\n* [RichBlockPullQuotation](https://core.telegram.org/bots/api#richblockpullquotation)\n* [RichBlockCollage](https://core.telegram.org/bots/api#richblockcollage)\n* [RichBlockSlideshow](https://core.telegram.org/bots/api#richblockslideshow)\n* [RichBlockTable](https://core.telegram.org/bots/api#richblocktable)\n* [RichBlockDetails](https://core.telegram.org/bots/api#richblockdetails)\n* [RichBlockMap](https://core.telegram.org/bots/api#richblockmap)\n* [RichBlockButtons](https://core.telegram.org/bots/api#richblockbuttons)\n* [RichBlockAnimation](https://core.telegram.org/bots/api#richblockanimation)\n* [RichBlockAudio](https://core.telegram.org/bots/api#richblockaudio)\n* [RichBlockDocument](https://core.telegram.org/bots/api#richblockdocument)\n* [RichBlockPhoto](https://core.telegram.org/bots/api#richblockphoto)\n* [RichBlockVideo](https://core.telegram.org/bots/api#richblockvideo)\n* [RichBlockVoiceNote](https://core.telegram.org/bots/api#richblockvoicenote)\n* [RichBlockThinking](https://core.telegram.org/bots/api#richblockthinking)",
+      "type": "any_of",
+      "any_of": [
+        {
+          "type": "reference",
+          "reference": "RichBlockParagraph"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockSectionHeading"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockPreformatted"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockFooter"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockDivider"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockMathematicalExpression"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockAnchor"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockList"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockBlockQuotation"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockExpandableBlockQuotation"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockPullQuotation"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockCollage"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockSlideshow"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockTable"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockDetails"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockMap"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockButtons"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockAnimation"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockAudio"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockDocument"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockPhoto"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockVideo"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockVoiceNote"
+        },
+        {
+          "type": "reference",
+          "reference": "RichBlockThinking"
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblock"
+    },
+    {
+      "name": "RichBlockParagraph",
+      "description": "A text paragraph, corresponding to the HTML tag <p>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “paragraph”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "paragraph",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the block",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockparagraph"
+    },
+    {
+      "name": "RichBlockSectionHeading",
+      "description": "A section heading, corresponding to the HTML tags <h1>, <h2>, <h3>, <h4>, <h5>, or <h6>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “heading”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "heading",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the block",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "size",
+          "description": "Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest",
+          "required": true,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblocksectionheading"
+    },
+    {
+      "name": "RichBlockPreformatted",
+      "description": "A preformatted text block, corresponding to the nested HTML tags <pre> and <code>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “pre”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "pre",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the block",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "language",
+          "description": "*Optional*. The programming language of the text",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockpreformatted"
+    },
+    {
+      "name": "RichBlockFooter",
+      "description": "A footer, corresponding to the HTML tag <footer>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “footer”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "footer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the block",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockfooter"
+    },
+    {
+      "name": "RichBlockDivider",
+      "description": "A divider, corresponding to the HTML tag <hr/>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “divider”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "divider",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockdivider"
+    },
+    {
+      "name": "RichBlockMathematicalExpression",
+      "description": "A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag <tg-math-block>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “mathematical_expression”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "mathematical_expression",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "expression",
+          "description": "The mathematical expression in LaTeX format",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockmathematicalexpression"
+    },
+    {
+      "name": "RichBlockAnchor",
+      "description": "A block with an anchor, corresponding to the HTML tag <a> with the attribute name.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “anchor”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "anchor",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "name",
+          "description": "The name of the anchor",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "enumeration": []
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockanchor"
+    },
+    {
+      "name": "RichBlockList",
+      "description": "A list of blocks, corresponding to the HTML tag <ul> or <ol> with multiple nested tags <li>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “list”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "list",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "items",
+          "description": "Items of the list",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichBlockListItem"
+            }
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblocklist"
+    },
+    {
+      "name": "RichBlockBlockQuotation",
+      "description": "A block quotation, corresponding to the HTML tag <blockquote>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “blockquote”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "blockquote",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "blocks",
+          "description": "Content of the block",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichBlock"
+            }
+          }
+        },
+        {
+          "name": "credit",
+          "description": "*Optional*. Credit of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockblockquotation"
+    },
+    {
+      "name": "RichBlockExpandableBlockQuotation",
+      "description": "A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute \"expandable\".",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “expandable_blockquote”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "expandable_blockquote",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "blocks",
+          "description": "Content of the block",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichBlock"
+            }
+          }
+        },
+        {
+          "name": "credit",
+          "description": "*Optional*. Credit of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockexpandableblockquotation"
+    },
+    {
+      "name": "RichBlockPullQuotation",
+      "description": "A quotation with centered text, loosely corresponding to the HTML tag <aside>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “pullquote”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "pullquote",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the block",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "credit",
+          "description": "*Optional*. Credit of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockpullquotation"
+    },
+    {
+      "name": "RichBlockCollage",
+      "description": "A collage, corresponding to the custom HTML tag <tg-collage>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “collage”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "collage",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "blocks",
+          "description": "Elements of the collage",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichBlock"
+            }
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockcollage"
+    },
+    {
+      "name": "RichBlockSlideshow",
+      "description": "A slideshow, corresponding to the custom HTML tag <tg-slideshow>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “slideshow”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "slideshow",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "blocks",
+          "description": "Elements of the slideshow",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichBlock"
+            }
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockslideshow"
+    },
+    {
+      "name": "RichBlockTable",
+      "description": "A table, corresponding to the HTML tag <table>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “table”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "table",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "cells",
+          "description": "Cells of the table",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "array",
+              "array": {
+                "type": "reference",
+                "reference": "RichBlockTableCell"
+              }
+            }
+          }
+        },
+        {
+          "name": "is_bordered",
+          "description": "*Optional*. True, if the table has borders",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "is_striped",
+          "description": "*Optional*. True, if the table is striped",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "is_compact",
+          "description": "*Optional*. True, if table cells have smaller indents",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the table",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblocktable"
+    },
+    {
+      "name": "RichBlockDetails",
+      "description": "An expandable block for details disclosure, corresponding to the HTML tag <details>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “details”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "details",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "summary",
+          "description": "Always shown summary of the block",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        },
+        {
+          "name": "blocks",
+          "description": "Content of the block",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichBlock"
+            }
+          }
+        },
+        {
+          "name": "is_open",
+          "description": "*Optional*. True, if the content of the block is visible by default",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockdetails"
+    },
+    {
+      "name": "RichBlockMap",
+      "description": "A block with a map, corresponding to the custom HTML tag <tg-map>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “map”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "map",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "location",
+          "description": "Location of the center of the map",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "Location"
+          }
+        },
+        {
+          "name": "zoom",
+          "description": "Map zoom level",
+          "required": true,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "width",
+          "description": "Expected width of the map",
+          "required": true,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "height",
+          "description": "Expected height of the map",
+          "required": true,
+          "type_info": {
+            "type": "integer",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockmap"
+    },
+    {
+      "name": "RichBlockButtons",
+      "description": "A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag <tg-button-row>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “buttons”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "buttons",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "buttons",
+          "description": "The buttons",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "RichMessageButton"
+            }
+          }
+        },
+        {
+          "name": "align",
+          "description": "*Optional*. Horizontal alignment of the buttons. Currently, must be one of “left”, “center”, or “right”.",
+          "required": false,
+          "type_info": {
+            "type": "string",
+            "enumeration": [
+              "left",
+              "center",
+              "right"
+            ]
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockbuttons"
+    },
+    {
+      "name": "RichBlockAnimation",
+      "description": "A block with an animation, corresponding to the HTML tag <video>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “animation”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "animation",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "animation",
+          "description": "The animation",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "Animation"
+          }
+        },
+        {
+          "name": "has_spoiler",
+          "description": "*Optional*. True, if the media preview is covered by a spoiler animation",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockanimation"
+    },
+    {
+      "name": "RichBlockAudio",
+      "description": "A block with a music file, corresponding to the HTML tag <audio>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “audio”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "audio",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "audio",
+          "description": "The audio",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "Audio"
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockaudio"
+    },
+    {
+      "name": "RichBlockDocument",
+      "description": "A block with a general file, corresponding to the custom HTML tag <tg-document>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “document”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "document",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "document",
+          "description": "The document",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "Document"
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockdocument"
+    },
+    {
+      "name": "RichBlockPhoto",
+      "description": "A block with a photo, corresponding to the HTML tag <img>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “photo”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "photo",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "photo",
+          "description": "Available sizes of the photo",
+          "required": true,
+          "type_info": {
+            "type": "array",
+            "array": {
+              "type": "reference",
+              "reference": "PhotoSize"
+            }
+          }
+        },
+        {
+          "name": "has_spoiler",
+          "description": "*Optional*. True, if the media preview is covered by a spoiler animation",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockphoto"
+    },
+    {
+      "name": "RichBlockVideo",
+      "description": "A block with a video, corresponding to the HTML tag <video>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “video”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "video",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "video",
+          "description": "The video",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "Video"
+          }
+        },
+        {
+          "name": "has_spoiler",
+          "description": "*Optional*. True, if the media preview is covered by a spoiler animation",
+          "required": false,
+          "type_info": {
+            "type": "bool",
+            "default": true
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockvideo"
+    },
+    {
+      "name": "RichBlockVoiceNote",
+      "description": "A block with a voice note, corresponding to the HTML tag <audio>.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “voice_note”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "voice_note",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "voice_note",
+          "description": "The voice note",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "Voice"
+          }
+        },
+        {
+          "name": "caption",
+          "description": "*Optional*. Caption of the block",
+          "required": false,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichBlockCaption"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockvoicenote"
+    },
+    {
+      "name": "RichBlockThinking",
+      "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.",
+      "type": "properties",
+      "properties": [
+        {
+          "name": "type",
+          "description": "Type of the block, always “thinking”",
+          "required": true,
+          "type_info": {
+            "type": "string",
+            "default": "thinking",
+            "enumeration": []
+          }
+        },
+        {
+          "name": "text",
+          "description": "Text of the block. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.",
+          "required": true,
+          "type_info": {
+            "type": "reference",
+            "reference": "RichText"
+          }
+        }
+      ],
+      "documentation_link": "https://core.telegram.org/bots/api#richblockthinking"
     }
   ]
 }

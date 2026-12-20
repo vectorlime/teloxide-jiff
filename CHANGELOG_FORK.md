@@ -34,6 +34,9 @@ Based on upstream `85a3a62bcd5c893d20ded768f6a0e0205e16f6d9`.
 
 ### Added
 
+- Bot API 10.1–10.5, Rich Messages, part 2 — received messages:
+  - `RichMessage`, the `RichBlock` enum and the 24 `RichBlock*` structs, `RichBlockCaption`, `RichBlockListItem`, `RichBlockTableCell`, `RichBlockAlign`, `RichBlockVerticalAlign`, `RichBlockListItemLabelType`
+  - `MediaKind::RichMessage(MediaRichMessage)`, the `Message::rich_message` getter and the `Message::filter_rich_message` filter [**BC**]
 - Bot API 10.1–10.5, Rich Messages, part 1 — rich text:
   - `RichText` (plain text, a sequence or a formatted kind), `RichTextKind` and the 27 `RichText*` structs
   - `RichMessageButton`, `RichMessageButtonKind`, `RichMessageButtonStyle`
